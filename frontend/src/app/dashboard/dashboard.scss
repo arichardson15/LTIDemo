@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.dashboard-header,
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  color: #172554;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #2563eb;
+}
+
+.environment-label,
+.dashboard-footer {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.welcome {
+  margin: clamp(4rem, 12vh, 8rem) auto 2.5rem;
+  max-width: 48rem;
+  width: 100%;
+}
+
+.eyebrow {
+  color: #2563eb;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  color: #172554;
+  font-size: clamp(2.4rem, 7vw, 4.25rem);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  margin: 0.75rem 0 1rem;
+}
+
+.welcome-copy {
+  color: #64748b;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 36rem;
+}
+
+.connection-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 1.25rem 3rem rgb(15 23 42 / 7%);
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 1.75rem;
+  width: 100%;
+}
+
+.connection-heading {
+  align-items: center;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.connection-heading .eyebrow {
+  margin: 0;
+}
+
+.status-indicator {
+  background: #94a3b8;
+  border-radius: 50%;
+  height: 0.6rem;
+  width: 0.6rem;
+}
+
+.connection-card[data-state='connected'] .status-indicator {
+  background: #16a34a;
+}
+
+.connection-card[data-state='error'] .status-indicator {
+  background: #dc2626;
+}
+
+h2 {
+  color: #172554;
+  font-size: 1.2rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.connection-card p[role='status'],
+.connection-card p[role='alert'] {
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.connection-card[data-state='error'] p[role='alert'] {
+  color: #b91c1c;
+}
+
+.dashboard-footer {
+  margin: auto auto 0;
+  max-width: 48rem;
+  padding-top: 4rem;
+  width: 100%;
+}
+
+@media (max-width: 36rem) {
+  .dashboard-header,
+  .dashboard-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

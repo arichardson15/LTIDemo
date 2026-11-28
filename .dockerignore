@@ -1,0 +1,13 @@
+**
+!frontend/
+!frontend/**
+frontend/node_modules/
+frontend/.angular/
+frontend/.env*
+frontend/**/.env*
+frontend/**/*.pem
+frontend/**/*.key
+frontend/**/*.p12
+frontend/**/*.pfx
+!frontend/.env.example
+!frontend/**/.env.example

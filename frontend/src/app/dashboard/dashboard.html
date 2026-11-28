@@ -1,0 +1,40 @@
+<main class="dashboard">
+  <header class="dashboard-header">
+    <a class="brand" href="/" aria-label="LTIDemo home">LTI<span>Demo</span></a>
+    <span class="environment-label">Development environment</span>
+  </header>
+
+  <section class="welcome" aria-labelledby="welcome-title">
+    <p class="eyebrow">LANGUAGE PROFICIENCY ASSESSMENT</p>
+    <h1 id="welcome-title">Welcome to LTIDemo</h1>
+    <p class="welcome-copy">
+      Your assessment platform is taking shape. Check the service connection below.
+    </p>
+  </section>
+
+  <section
+    class="connection-card"
+    [attr.data-state]="connectionState()"
+    aria-labelledby="connection-title"
+    aria-live="polite"
+  >
+    <div class="connection-heading">
+      <span class="status-indicator" aria-hidden="true"></span>
+      <p class="eyebrow">SERVICE HEALTH</p>
+    </div>
+    <h2 id="connection-title">Backend connection</h2>
+
+    @if (connectionState() === 'loading') {
+      <p role="status">Checking the Laravel API...</p>
+    } @else if (connectionState() === 'connected') {
+      <p role="status">Connected to Laravel ({{ healthStatus() }}).</p>
+    } @else {
+      <p role="alert">Unable to connect to the Laravel API. Check that the backend is running.</p>
+    }
+  </section>
+
+  <footer class="dashboard-footer">
+    <span>LTIDemo</span>
+    <span>Backend status is checked through the development API proxy.</span>
+  </footer>
+</main>
