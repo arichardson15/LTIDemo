@@ -1,0 +1,198 @@
+<main class="attempt-page">
+  <a class="back-link" routerLink="/student">← Student dashboard</a>
+
+  @if (loading()) {
+    <p class="state" role="status">Restoring your assessment progress…</p>
+  } @else if (loadError() && !submission()) {
+    <div class="notice error" role="alert">{{ loadError() }}</div>
+    <a routerLink="/student">Return to dashboard</a>
+  } @else if (submission(); as attempt) {
+    @if (loadError()) {
+      <div class="notice error" role="alert">
+        {{ loadError() }}
+        <button type="button" class="text-button" (click)="reloadSubmission()">Retry reload</button>
+      </div>
+    }
+    <header class="attempt-heading">
+      <div>
+        <p class="eyebrow">{{ attempt.version.language_code }} · VERSION {{ attempt.version.version_number }} · ATTEMPT {{ attempt.attempt_number }}</p>
+        <h1>{{ attempt.version.title }}</h1>
+        @if (attempt.version.description) { <p class="description">{{ attempt.version.description }}</p> }
+      </div>
+      <span class="status" [attr.data-status]="attempt.status">{{ attempt.status.replace('_', ' ') }}</span>
+    </header>
+
+    @if (attempt.version.instructions) {
+      <aside class="instructions"><strong>Instructions</strong><p>{{ attempt.version.instructions }}</p></aside>
+    }
+
+    @if (attempt.status === 'in_progress') {
+      <p class="unsaved-warning" role="note">
+        Answers autosave while you work. Unsaved answers are kept only in this page's memory and may be lost if you refresh or close the browser.
+      </p>
+      <section class="progress" aria-label="Assessment progress">
+        <span>{{ answeredCount() }} of {{ questions.length }} questions answered</span>
+        <progress [value]="answeredCount()" [max]="questions.length || 1">{{ answeredCount() }} / {{ questions.length }}</progress>
+      </section>
+    }
+
+    <nav class="question-nav" aria-label="Question navigation">
+      @for (question of questions; track question.id; let index = $index) {
+        <button
+          type="button"
+          [disabled]="actionPending()"
+          [attr.aria-label]="'Go to question ' + (index + 1) + (isAnswered(question) ? ', answered' : ', unanswered')"
+          [attr.aria-current]="activeQuestionId() === question.id ? 'location' : null"
+          (click)="jumpTo(question.id)"
+        >
+          {{ index + 1 }}
+        </button>
+      }
+    </nav>
+
+    @if (reviewMode()) {
+      <section class="review-summary" aria-labelledby="review-title">
+        <div>
+          <p class="eyebrow">FINAL REVIEW</p>
+          <h2 id="review-title">Review your answers</h2>
+        </div>
+        @if (actionError()) {
+          <p class="notice error" role="alert">{{ actionError() }}</p>
+        }
+        @if (requiredQuestionsRemaining().length > 0 && attempt.status === 'in_progress') {
+          <p class="notice error" role="alert">
+            {{ requiredQuestionsRemaining().length }} required question(s) still need an answer.
+          </p>
+        }
+        <div class="review-list">
+          @for (question of questions; track question.id; let index = $index) {
+            <article class="review-item">
+              <div>
+                <h3>Question {{ index + 1 }}@if (question.is_required) { <span class="required">Required</span> }</h3>
+                <p>{{ question.prompt }}</p>
+                @if (question.type === 'multiple_choice') {
+                  <p class="answer-value">{{ selectedOptionText(question) }}</p>
+                } @else {
+                  <p class="answer-value">{{ formFor(question.id).controls.response_text.value || 'No response' }}</p>
+                }
+                <p class="save-state" aria-live="polite">
+                  Save status: {{ queueFor(question.id).status() }}
+                  @if (queueFor(question.id).failure()) {
+                    — {{ queueFor(question.id).failure()?.message }}
+                  }
+                </p>
+              </div>
+              @if (attempt.status === 'in_progress') {
+                <button type="button" class="secondary-button" (click)="jumpTo(question.id)">Edit</button>
+              }
+            </article>
+          }
+        </div>
+        @if (attempt.status === 'in_progress') {
+          <div class="action-row">
+            <button type="button" class="secondary-button" (click)="editAnswers()">Back to questions</button>
+            <button type="button" class="primary-button" [disabled]="actionPending()" (click)="submitAttempt()">
+              {{ actionPending() ? 'Saving and submitting…' : 'Submit assessment' }}
+            </button>
+          </div>
+        }
+      </section>
+    } @else {
+      <section class="question-list" aria-label="Assessment questions">
+        @for (question of questions; track question.id; let index = $index) {
+          <article class="question-card" [id]="'question-' + question.id">
+            <div class="question-heading">
+              <div>
+                <p class="eyebrow">QUESTION {{ index + 1 }} · {{ question.points }} POINTS</p>
+                <h2>{{ question.prompt }}</h2>
+              </div>
+              @if (question.is_required) { <span class="required">Required</span> }
+            </div>
+
+            @if (question.type === 'multiple_choice') {
+              <fieldset>
+                <legend class="visually-hidden">Choose one answer</legend>
+                @for (option of question.options; track option.id) {
+                  <label class="option" [class.selected]="isOptionSelected(question.id, option.id)">
+                    <input
+                      type="radio"
+                      [name]="'question-' + question.id"
+                      [checked]="isOptionSelected(question.id, option.id)"
+                      [disabled]="!canEdit()"
+                      (change)="setChoice(question, option.id)"
+                    />
+                    <span>{{ option.option_text }}</span>
+                  </label>
+                }
+              </fieldset>
+            } @else {
+              <div [formGroup]="formFor(question.id)">
+                <label class="visually-hidden" [for]="'response-' + question.id">Your response to question {{ index + 1 }}</label>
+                <textarea
+                  [id]="'response-' + question.id"
+                  formControlName="response_text"
+                  [readOnly]="!canEdit()"
+                  maxlength="10000"
+                  rows="5"
+                  placeholder="Type your response"
+                ></textarea>
+              </div>
+            }
+            @if (canEdit() && hasResponse(question)) {
+              <button type="button" class="text-button" (click)="clearAnswer(question)">Clear answer</button>
+            }
+
+            <div class="save-state" aria-live="polite">
+              @switch (queueFor(question.id).status()) {
+                @case ('saved') { <span class="saved">Saved</span> }
+                @case ('unsaved') { <span>Unsaved changes</span> }
+                @case ('saving') { <span role="status">Saving…</span> }
+                @case ('failed') { <span class="error-text" role="alert">{{ queueFor(question.id).failure()?.message }}</span> }
+                @case ('conflict') { <span class="error-text" role="alert">This response changed elsewhere.</span> }
+              }
+              @if (queueFor(question.id).failure()?.canRetry) {
+                <button type="button" class="text-button" (click)="retryAnswer(question.id)">Retry save</button>
+              }
+            </div>
+
+            @if (queueFor(question.id).conflict(); as conflict) {
+              <div class="conflict-box" role="alert">
+                <h3>Choose which answer to keep</h3>
+                <div class="conflict-values">
+                  <p><strong>Your response:</strong> {{ displayAnswer(conflict.local, question) }}</p>
+                  <p><strong>Saved response:</strong> {{ conflict.server ? displayAnswer(conflict.server, question) : 'Could not load the current answer.' }}</p>
+                </div>
+                @if (conflict.server) {
+                  <div class="action-row">
+                    <button type="button" class="secondary-button" (click)="useServerAnswer(question)">Use saved response</button>
+                    <button type="button" class="secondary-button" (click)="saveLocalAnswer(question.id)">Keep my response</button>
+                  </div>
+                } @else {
+                  <button type="button" class="secondary-button" (click)="reloadSubmission()">Reload latest attempt</button>
+                }
+              </div>
+            }
+          </article>
+        }
+      </section>
+
+      @if (attempt.status === 'in_progress') {
+        <div class="footer-actions">
+          @if (actionError()) { <p class="notice error" role="alert">{{ actionError() }}</p> }
+          <button type="button" class="text-button cancel-button" [disabled]="actionPending()" (click)="cancelAttempt()">Cancel attempt</button>
+          <button type="button" class="secondary-button" [disabled]="actionPending()" (click)="openReview()">Review answers</button>
+          <button type="button" class="primary-button" [disabled]="actionPending()" (click)="submitAttempt()">
+            {{ actionPending() ? 'Saving and submitting…' : 'Submit assessment' }}
+          </button>
+        </div>
+      } @else if (attempt.status === 'submitted') {
+        <div class="notice success" role="status">
+          Submitted {{ attempt.submitted_at | date: 'medium' }}. Your answers are read-only.
+        </div>
+        <a class="primary-button" [routerLink]="['/student/submissions', attempt.id, 'complete']">View submission confirmation</a>
+      } @else {
+        <div class="notice" role="status">This attempt was cancelled and is read-only.</div>
+      }
+    }
+  }
+</main>

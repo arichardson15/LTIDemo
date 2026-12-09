@@ -1,0 +1,108 @@
+<fieldset class="question-card" [formGroup]="question()" [disabled]="readOnly()">
+  <legend>
+    <span>Question {{ index() + 1 }}</span>
+    <span class="question-actions">
+      <button
+        type="button"
+        class="small-button"
+        [disabled]="readOnly() || index() === 0"
+        [attr.aria-label]="'Move question ' + (index() + 1) + ' up'"
+        (click)="moveQuestion(-1)"
+      >
+        Move up
+      </button>
+      <button
+        type="button"
+        class="small-button"
+        [disabled]="readOnly()"
+        [attr.aria-label]="'Move question ' + (index() + 1) + ' down'"
+        (click)="moveQuestion(1)"
+      >
+        Move down
+      </button>
+      <button
+        type="button"
+        class="small-button danger"
+        [disabled]="readOnly()"
+        (click)="removeQuestion()"
+      >
+        Remove
+      </button>
+    </span>
+  </legend>
+
+  <div class="question-fields">
+    <label>
+      Question type
+      <select formControlName="type" (change)="onTypeChanged()">
+        <option value="multiple_choice">Multiple choice</option>
+        <option value="free_text">Free text</option>
+      </select>
+    </label>
+
+    <label class="wide-field">
+      Prompt
+      <textarea formControlName="prompt" rows="3" maxlength="10000"></textarea>
+    </label>
+
+    <div class="compact-fields">
+      <label>
+        Points
+        <input type="number" formControlName="points" min="0.01" max="999999.99" step="0.01" />
+      </label>
+      <label class="required-toggle">
+        <input type="checkbox" formControlName="is_required" />
+        Required question
+      </label>
+    </div>
+
+    <label class="wide-field">
+      Grading guidance
+      <textarea formControlName="grading_guide" rows="2" maxlength="10000"></textarea>
+    </label>
+  </div>
+
+  @if (isMultipleChoice(question().controls.type.value)) {
+    <section class="options" aria-label="Answer options">
+      <div class="options-heading">
+        <h3>Answer options</h3>
+        <p>Mark one correct answer before publishing.</p>
+      </div>
+
+      @for (option of question().controls.options.controls; track $index; let optionIndex = $index) {
+        <div class="option-row" [formGroup]="option">
+          <label class="correct-toggle">
+            <input
+              type="checkbox"
+              formControlName="is_correct"
+              [attr.aria-label]="'Mark option ' + (optionIndex + 1) + ' correct'"
+              (change)="setCorrectOption(optionIndex, $event)"
+            />
+            Correct
+          </label>
+          <input
+            type="text"
+            formControlName="option_text"
+            [attr.aria-label]="'Option ' + (optionIndex + 1) + ' text'"
+            maxlength="1000"
+            placeholder="Enter an answer option"
+          />
+          <button
+            type="button"
+            class="small-button danger"
+            [disabled]="readOnly()"
+            (click)="removeOption(optionIndex)"
+          >
+            Remove option
+          </button>
+        </div>
+      }
+
+      <button type="button" class="secondary-button" [disabled]="readOnly()" (click)="addOption()">
+        Add option
+      </button>
+    </section>
+  } @else {
+    <p class="question-note">Free-text questions do not have answer options.</p>
+  }
+</fieldset>

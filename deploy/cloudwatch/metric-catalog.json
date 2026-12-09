@@ -1,0 +1,64 @@
+{
+  "namespace": "LTIDemo/Application",
+  "collection": {
+    "request": "per request in Laravel middleware",
+    "grading": "after authoritative grading completion transaction",
+    "reporting": "after reporting projection transaction",
+    "snapshot": "one coordinated scheduler every minute",
+    "heartbeat": "one coordinated scheduler every minute"
+  },
+  "dimensions": {
+    "allowlist": [
+      "Environment",
+      "Service",
+      "Transport",
+      "Outcome",
+      "Dependency",
+      "RouteGroup",
+      "StatusClass",
+      "Outbox"
+    ],
+    "defaultDimensionSets": [
+      ["Environment", "Service"],
+      ["Environment", "Service", "Transport"],
+      ["Environment", "Service", "Outbox"],
+      ["Environment", "Service", "RouteGroup", "StatusClass"]
+    ],
+    "forbidden": [
+      "ApplicationVersion",
+      "CorrelationId",
+      "RequestId",
+      "EventId",
+      "SubmissionId",
+      "UserId",
+      "Url",
+      "ExceptionMessage"
+    ]
+  },
+  "metrics": [
+    {"name": "RequestCount", "unit": "Count", "type": "counter", "owner": "laravel"},
+    {"name": "RequestDuration", "unit": "Milliseconds", "type": "distribution", "owner": "laravel"},
+    {"name": "ApiServerErrorCount", "unit": "Count", "type": "counter", "owner": "laravel"},
+    {"name": "LogicalGradingCompletionCount", "unit": "Count", "type": "counter", "owner": "grading"},
+    {"name": "ReportingEventProcessedCount", "unit": "Count", "type": "counter", "owner": "reporting"},
+    {"name": "DatabaseQueuePending", "unit": "Count", "type": "gauge", "owner": "snapshot"},
+    {"name": "DatabaseQueueReserved", "unit": "Count", "type": "gauge", "owner": "snapshot"},
+    {"name": "Pending", "unit": "Count", "type": "gauge", "owner": "snapshot"},
+    {"name": "Claimed", "unit": "Count", "type": "gauge", "owner": "snapshot"},
+    {"name": "Failed", "unit": "Count", "type": "gauge", "owner": "snapshot"},
+    {"name": "OldestAgeSeconds", "unit": "Seconds", "type": "gauge", "owner": "snapshot"},
+    {"name": "ReportingFreshnessAvailable", "unit": "Count", "type": "gauge", "owner": "snapshot"},
+    {"name": "ReportingFreshnessAgeSeconds", "unit": "Seconds", "type": "gauge", "owner": "snapshot"},
+    {"name": "CircuitBreakerOpen", "unit": "Count", "type": "state", "owner": "snapshot"},
+    {"name": "CollectorHeartbeat", "unit": "Count", "type": "gauge", "owner": "snapshot"}
+  ],
+  "cardinalityEstimate": {
+    "defaultDimensionSets": "At most 4 bounded sets per metric per environment; values are allowlisted route groups, status classes, transports, outcomes, and outbox names.",
+    "costRisk": "Adding route, dependency, or outcome dimensions multiplies custom metric series. Review every new dimension against CloudWatch custom metric and EMF ingestion cost."
+  },
+  "limitations": [
+    "EMF records can be lost during abrupt task termination or logging delivery failure.",
+    "CloudWatch extraction and alarm evaluation require actual AWS deployment and are not locally validated.",
+    "SQS native backlog and age metrics remain approximate; exact database and outbox state comes from MySQL."
+  ]
+}

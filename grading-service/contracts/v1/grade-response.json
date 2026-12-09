@@ -1,0 +1,25 @@
+{
+  "gradingRequestId": "fixture-submission-version-operation",
+  "algorithmVersion": "multiple-choice-v1",
+  "requiresManualReview": true,
+  "earnedPoints": "1.25",
+  "availablePoints": "3.00",
+  "outcomes": [
+    {
+      "questionId": 2101,
+      "questionType": "multiple_choice",
+      "status": "automated",
+      "score": "1.25",
+      "maxScore": "1.25",
+      "isCorrect": true
+    },
+    {
+      "questionId": 2102,
+      "questionType": "free_text",
+      "status": "pending_review",
+      "score": null,
+      "maxScore": "1.75",
+      "isCorrect": null
+    }
+  ]
+}

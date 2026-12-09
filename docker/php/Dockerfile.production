@@ -1,0 +1,105 @@
+FROM composer:2.8.12@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c AS vendor
+
+WORKDIR /app
+
+COPY backend/composer.json backend/composer.lock ./
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --prefer-dist \
+    --classmap-authoritative \
+    --no-scripts
+
+FROM php:8.4-fpm-bookworm@sha256:54ce0ded7582385bf6b522aff920d2eff5ec60da9476d8c52ce6aa69c9c5c7cb
+
+ARG APP_UID=33
+ARG APP_GID=33
+
+WORKDIR /var/www/html
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        gnupg \
+        libicu-dev \
+        libonig-dev \
+        libxml2-dev \
+        libzip-dev \
+        libzip4 \
+        unzip \
+    && docker-php-ext-install \
+        bcmath \
+        intl \
+        mbstring \
+        opcache \
+        pcntl \
+        pdo_mysql \
+        zip \
+    && mkdir -p /etc/apt/keyrings \
+    && curl -fsSL https://packages.microsoft.com/keys/microsoft.asc \
+        | gpg --dearmor -o /etc/apt/keyrings/microsoft.gpg \
+    && echo "deb [arch=amd64,arm64 signed-by=/etc/apt/keyrings/microsoft.gpg] https://packages.microsoft.com/debian/12/prod bookworm main" \
+        > /etc/apt/sources.list.d/microsoft-prod.list \
+    && apt-get update \
+    && apt-get upgrade -y \
+    && ACCEPT_EULA=Y apt-get install -y --no-install-recommends msodbcsql18 unixodbc-dev \
+    && pecl install pdo_sqlsrv-5.13.1 redis-6.3.0 sqlsrv-5.13.1 \
+    && docker-php-ext-enable pdo_sqlsrv redis sqlsrv \
+    && apt-get purge -y --auto-remove \
+        autoconf \
+        dpkg-dev \
+        file \
+        g++ \
+        gcc \
+        libc-dev \
+        libicu-dev \
+        libonig-dev \
+        libxml2-dev \
+        libzip-dev \
+        linux-libc-dev \
+        make \
+        pkg-config \
+        re2c \
+        unixodbc-dev \
+        curl \
+        gnupg \
+        gnupg-l10n \
+        gnupg-utils \
+        unzip \
+    && rm -rf /var/lib/apt/lists/* /tmp/pear
+
+COPY --from=vendor /app/vendor /var/www/html/vendor
+COPY --from=vendor /usr/bin/composer /usr/bin/composer
+COPY backend/ /var/www/html/
+
+RUN composer dump-autoload \
+        --no-dev \
+        --no-interaction \
+        --no-scripts \
+        --classmap-authoritative \
+    && mkdir -p \
+        storage/app/private \
+        storage/app/public \
+        storage/framework/cache \
+        storage/framework/sessions \
+        storage/framework/views \
+        storage/logs \
+        bootstrap/cache \
+    && APP_ENV=local GRADING_PROVIDER=local php artisan package:discover --ansi \
+    && rm -f /usr/bin/composer \
+    && chown -R "${APP_UID}:${APP_GID}" /var/www/html
+
+COPY docker/php/php-production.ini /usr/local/etc/php/conf.d/zz-production.ini
+COPY docker/php/php-fpm-production.conf /usr/local/etc/php-fpm.d/zz-production.conf
+COPY docker/php/production-entrypoint.sh /usr/local/bin/production-entrypoint
+
+RUN chmod 0555 /usr/local/bin/production-entrypoint
+
+USER ${APP_UID}:${APP_GID}
+
+EXPOSE 9000
+
+ENTRYPOINT ["production-entrypoint"]
+CMD ["php-fpm", "-F"]

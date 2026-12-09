@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast:
+    name: Fast validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.14.0
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            lambda/assessment-completion/package-lock.json
+      - name: Frontend lint, tests, and build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run test:coverage
+          npm run build
+      - name: Lambda tests
+        working-directory: lambda/assessment-completion
+        run: |
+          npm ci
+          npm test
+      - name: PHPStan/Larastan level 5
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/backend:/app" \
+            -w /app \
+            composer:2.8.12 \
+            sh -lc 'composer install --no-interaction --no-progress --no-scripts && composer exec -- phpstan analyse --configuration=phpstan.neon.dist --no-progress'
+      - name: .NET locked restore, analyzers, and tests
+        working-directory: grading-service
+        run: |
+          dotnet restore --locked-mode
+          dotnet build --no-restore --configuration Release
+          dotnet test --no-build --configuration Release --settings coverage.runsettings --collect:"XPlat Code Coverage" --logger "trx;LogFileName=test-results.trx"
+
+  required:
+    name: Required CI status
+    if: ${{ always() }}
+    needs: [fast]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require all fast checks to pass
+        env:
+          FAST_RESULT: ${{ needs.fast.result }}
+        run: |
+          test "$FAST_RESULT" = success || {
+            echo "Fast validation result: $FAST_RESULT"
+            exit 1
+          }

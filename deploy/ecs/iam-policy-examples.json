@@ -1,0 +1,75 @@
+{
+  "publisherTaskRole": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["sqs:SendMessage", "sqs:GetQueueUrl", "sqs:GetQueueAttributes"],
+        "Resource": [
+          "arn:aws:sqs:us-east-1:123456789012:grading",
+          "arn:aws:sqs:us-east-1:123456789012:assessment-completed"
+        ]
+      },
+      {
+        "Effect": "Allow",
+        "Action": ["secretsmanager:GetSecretValue", "ssm:GetParameter"],
+        "Resource": ["REPLACE_WITH_EXACT_SECRET_ARNS"]
+      }
+    ]
+  },
+  "sqsWorkerTaskRole": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:ChangeMessageVisibility", "sqs:GetQueueAttributes"],
+        "Resource": ["arn:aws:sqs:us-east-1:123456789012:grading"]
+      },
+      {
+        "Effect": "Allow",
+        "Action": ["secretsmanager:GetSecretValue", "ssm:GetParameter"],
+        "Resource": ["REPLACE_WITH_EXACT_SECRET_ARNS"]
+      }
+    ]
+  },
+  "lambdaExecutionRole": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:ChangeMessageVisibility", "sqs:GetQueueAttributes"],
+        "Resource": ["arn:aws:sqs:us-east-1:123456789012:assessment-completed"]
+      }
+    ]
+  },
+  "migrationTaskRole": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["secretsmanager:GetSecretValue", "ssm:GetParameter"],
+        "Resource": ["REPLACE_WITH_MYSQL_AND_SQLSERVER_MIGRATION_SECRET_ARNS"]
+      }
+    ]
+  },
+  "executionRole": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["ecr:GetAuthorizationToken"],
+        "Resource": "*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": ["ecr:BatchCheckLayerAvailability", "ecr:GetDownloadUrlForLayer", "ecr:BatchGetImage"],
+        "Resource": ["arn:aws:ecr:us-east-1:123456789012:repository/ltidemo-*"]
+      },
+      {
+        "Effect": "Allow",
+        "Action": ["secretsmanager:GetSecretValue", "ssm:GetParameters"],
+        "Resource": ["REPLACE_WITH_EXACT_SECRET_ARNS"]
+      }
+    ]
+  }
+}

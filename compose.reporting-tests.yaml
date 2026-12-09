@@ -1,0 +1,175 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ltidemo_grading_test
+      MYSQL_USER: ltidemo_test
+      MYSQL_PASSWORD: ${REPORTING_TEST_MYSQL_PASSWORD:?Set REPORTING_TEST_MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${REPORTING_TEST_MYSQL_ROOT_PASSWORD:?Set REPORTING_TEST_MYSQL_ROOT_PASSWORD}
+    volumes:
+      - reporting_test_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks:
+      - reporting-tests
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${REPORTING_TEST_MSSQL_SA_PASSWORD:?Set REPORTING_TEST_MSSQL_SA_PASSWORD}
+      SQLCMDPASSWORD: ${REPORTING_TEST_MSSQL_SA_PASSWORD:?Set REPORTING_TEST_MSSQL_SA_PASSWORD}
+      MSSQL_MEMORY_LIMIT_MB: ${REPORTING_TEST_MSSQL_MEMORY_LIMIT_MB:-2048}
+    volumes:
+      - reporting_test_sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -Q "SELECT 1" -b >/dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 45s
+    networks:
+      - reporting-tests
+
+  redis:
+    image: redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
+    environment:
+      REDIS_PASSWORD: ${REPORTING_TEST_REDIS_PASSWORD:?Set REPORTING_TEST_REDIS_PASSWORD}
+      REDIS_MAXMEMORY: ${REPORTING_TEST_REDIS_MAXMEMORY:-64mb}
+    command:
+      - sh
+      - -c
+      - exec redis-server --requirepass "$$REDIS_PASSWORD" --maxmemory "$$REDIS_MAXMEMORY" --maxmemory-policy allkeys-lru --save "" --appendonly no
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - reporting-tests
+
+  reporting-provisioner:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    entrypoint: ["/bin/bash", "/opt/reporting/provision-reporting.sh"]
+    environment:
+      MSSQL_SA_PASSWORD: ${REPORTING_TEST_MSSQL_SA_PASSWORD:?Set REPORTING_TEST_MSSQL_SA_PASSWORD}
+      SQLCMDPASSWORD: ${REPORTING_TEST_MSSQL_SA_PASSWORD:?Set REPORTING_TEST_MSSQL_SA_PASSWORD}
+      REPORTING_DB_DATABASE: ltidemo_reporting_test
+      REPORTING_ADMIN_DB_USERNAME: reporting_test_admin
+      REPORTING_ADMIN_DB_PASSWORD: ${REPORTING_TEST_ADMIN_PASSWORD:?Set REPORTING_TEST_ADMIN_PASSWORD}
+      REPORTING_WRITER_DB_USERNAME: reporting_test_writer
+      REPORTING_WRITER_DB_PASSWORD: ${REPORTING_TEST_WRITER_PASSWORD:?Set REPORTING_TEST_WRITER_PASSWORD}
+      REPORTING_DB_USERNAME: reporting_test_reader
+      REPORTING_DB_PASSWORD: ${REPORTING_TEST_READER_PASSWORD:?Set REPORTING_TEST_READER_PASSWORD}
+    volumes:
+      - ./docker/sqlserver/provision-reporting.sh:/opt/reporting/provision-reporting.sh:ro
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - reporting-tests
+
+  grading-service:
+    build:
+      context: ./grading-service
+      dockerfile: Dockerfile
+    image: ltidemo-grading-service:local
+    environment:
+      ASPNETCORE_ENVIRONMENT: Testing
+      ServiceAuthentication__RequireAuthentication: "true"
+      ServiceAuthentication__BearerToken: ${REPORTING_TEST_GRADING_TOKEN:?Set REPORTING_TEST_GRADING_TOKEN}
+    expose:
+      - "8080"
+    networks:
+      - reporting-tests
+
+  test-runner:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile
+    image: ltidemo-php:local
+    working_dir: /var/www/html
+    command: ["bash", "/var/www/html/bin/run-reporting-test-suite.sh"]
+    environment:
+      APP_ENV: testing
+      APP_KEY: ${REPORTING_TEST_APP_KEY:-base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ltidemo_grading_test
+      DB_USERNAME: ltidemo_test
+      DB_PASSWORD: ${REPORTING_TEST_MYSQL_PASSWORD:?Set REPORTING_TEST_MYSQL_PASSWORD}
+      QUEUE_CONNECTION: database
+      DB_QUEUE_RETRY_AFTER: 90
+      CACHE_STORE: database
+      REPORTING_CACHE_ENABLED: "true"
+      REPORTING_CACHE_REDIS_HOST: redis
+      REPORTING_CACHE_REDIS_PASSWORD: ${REPORTING_TEST_REDIS_PASSWORD:?Set REPORTING_TEST_REDIS_PASSWORD}
+      REPORTING_CACHE_CONNECT_TIMEOUT_SECONDS: 0.25
+      REPORTING_CACHE_READ_TIMEOUT_SECONDS: 0.25
+      REPORTING_CACHE_TTL_SECONDS: 30
+      REPORTING_CACHE_TTL_JITTER_SECONDS: 0
+      REPORTING_CACHE_LOCK_SECONDS: 10
+      REPORTING_CACHE_WAIT_MILLISECONDS: 500
+      REPORTING_CACHE_FALLBACK_LOCK_SECONDS: 7
+      SESSION_DRIVER: array
+      GRADING_PROVIDER: http
+      GRADING_SERVICE_URL: http://grading-service:8080
+      GRADING_SERVICE_BEARER_TOKEN: ${REPORTING_TEST_GRADING_TOKEN:?Set REPORTING_TEST_GRADING_TOKEN}
+      GRADING_WORKER_INTEGRATION: "1"
+      GRADING_CIRCUIT_PROBE_INTEGRATION: "1"
+      GRADING_REAL_SERVICE: "1"
+      REPORTING_INTEGRATION_TESTS: "1"
+      REPORTING_DB_HOST: sqlserver
+      REPORTING_DB_PORT: 1433
+      REPORTING_DB_DATABASE: ltidemo_reporting_test
+      REPORTING_DB_USERNAME: reporting_test_reader
+      REPORTING_DB_PASSWORD: ${REPORTING_TEST_READER_PASSWORD:?Set REPORTING_TEST_READER_PASSWORD}
+      REPORTING_WRITER_DB_USERNAME: reporting_test_writer
+      REPORTING_WRITER_DB_PASSWORD: ${REPORTING_TEST_WRITER_PASSWORD:?Set REPORTING_TEST_WRITER_PASSWORD}
+      REPORTING_ADMIN_DB_USERNAME: reporting_test_admin
+      REPORTING_ADMIN_DB_PASSWORD: ${REPORTING_TEST_ADMIN_PASSWORD:?Set REPORTING_TEST_ADMIN_PASSWORD}
+      REPORTING_DB_ENCRYPT: "yes"
+      REPORTING_DB_TRUST_SERVER_CERTIFICATE: "true"
+      REPORTING_DB_LOGIN_TIMEOUT: 3
+      REPORTING_DB_QUERY_TIMEOUT: 5
+      REPORTING_OUTBOX_MAX_ATTEMPTS: 8
+      REPORTING_OUTBOX_MAX_MANUAL_RETRIES: 3
+      REPORTING_OUTBOX_LEASE_SECONDS: 90
+      REPORTING_OUTBOX_BATCH_SIZE: 50
+      REPORTING_OUTBOX_RETRY_BASE_SECONDS: 1
+      REPORTING_OUTBOX_RETRY_CAP_SECONDS: 10
+      REPORTING_BACKFILL_BATCH_SIZE: 100
+      GRADING_FAULT_INJECTION_ENABLED: "false"
+      REPORTING_FAULT_INJECTION_ENABLED: "false"
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+      sqlserver:
+        condition: service_healthy
+      reporting-provisioner:
+        condition: service_completed_successfully
+      grading-service:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - reporting-tests
+
+networks:
+  reporting-tests:
+    driver: bridge
+
+volumes:
+  reporting_test_mysql_data:
+  reporting_test_sqlserver_data:

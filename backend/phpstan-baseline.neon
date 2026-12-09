@@ -1,0 +1,1159 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$args of method Aws\\Sqs\\SqsClient\:\:getQueueAttributes\(\) expects array\{QueueUrl\?\: string, AttributeNames\?\: list\<''All''\|''ApproximateNumberOf…''\|''ContentBasedDedupli…''\|''CreatedTimestamp''\|''DeduplicationScope''\|''DelaySeconds''\|''FifoQueue''\|''FifoThroughputLimit''\|''KmsDataKeyReusePeri…''\|''KmsMasterKeyId''\|''LastModifiedTimesta…''\|''MaximumMessageSize''\|''MessageRetentionPer…''\|''Policy''\|''QueueArn''\|''ReceiveMessageWaitT…''\|''RedriveAllowPolicy''\|''RedrivePolicy''\|''SqsManagedSseEnabled''\|''VisibilityTimeout''\>, \.\.\.\}, array\{QueueUrl\: string, AttributeNames\: array\{''ApproximateNumberOf…'', ''ApproximateNumberOf…'', ''ApproximateNumberOf…'', ''ApproximateAgeOfOld…''\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/GradingStatusReport.php
+
+		-
+			message: '#^Dead catch \- LogicException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: app/Console/Commands/SwitchGradingTransport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Http/Controllers/Api/Admin/AssessmentVersionController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Assessment\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/Student/AssessmentController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Http/Controllers/Api/Student/SubmissionController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Auth\\Guard\:\:attempt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/AuthController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Auth\\Guard\:\:logout\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/AuthController.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: mixed$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Http/Controllers/RoleDashboardController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Middleware/EnsureUserHasRole.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentResource\:\:\$activeDraftVersion\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentResource\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentResource\:\:\$latestPublishedVersion\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentResource\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentResource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentResource\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$discarded_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$instructions\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$language_code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$lock_version\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$published_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:\$version_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\Admin\\AssessmentVersionResource\:\:isDiscarded\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/Admin/AssessmentVersionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionOptionResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionOptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionOptionResource\:\:\$is_correct\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionOptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionOptionResource\:\:\$option_text\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionOptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionOptionResource\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionOptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionResource\:\:\$grading_guide\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionResource\:\:\$is_required\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionResource\:\:\$points\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionResource\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionResource\:\:\$prompt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Admin\\QuestionResource\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Admin/QuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentAssessmentResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentAssessmentResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentAssessmentResource\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentAssessmentResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentQuestionOptionResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentQuestionOptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentQuestionOptionResource\:\:\$option_text\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentQuestionOptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentQuestionOptionResource\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentQuestionOptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentQuestionResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentQuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentQuestionResource\:\:\$is_required\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentQuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentQuestionResource\:\:\$points\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentQuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentQuestionResource\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentQuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentQuestionResource\:\:\$prompt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentQuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentQuestionResource\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentQuestionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$answerStates\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$answers\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$assessmentVersion\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$assessment_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$attempt_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$latestResult\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$started_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionResource\:\:\$submitted_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>revision" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionSummaryResource\:\:\$assessmentVersion\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/Student/StudentSubmissionSummaryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionSummaryResource\:\:\$assessment_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionSummaryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionSummaryResource\:\:\$assessment_version_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionSummaryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionSummaryResource\:\:\$attempt_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionSummaryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionSummaryResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionSummaryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionSummaryResource\:\:\$latestResult\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionSummaryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionSummaryResource\:\:\$started_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionSummaryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionSummaryResource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/Student/StudentSubmissionSummaryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Student\\StudentSubmissionSummaryResource\:\:\$submitted_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Student/StudentSubmissionSummaryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\UserResource\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/UserResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_cycle_id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Jobs/GradeSubmissionJob.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_dispatch_id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Jobs/GradeSubmissionJob.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_job_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Jobs/GradeSubmissionJob.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_transport\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Jobs/GradeSubmissionJob.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_transport_generation\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Jobs/GradeSubmissionJob.php
+
+		-
+			message: '#^Call to an undefined method App\\Jobs\\GradeSubmissionJob\:\:getJobId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Jobs/GradeSubmissionJob.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$discarded_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/AssessmentVersion.php
+
+		-
+			message: '#^Method App\\Models\\AssessmentVersion\:\:questions\(\) should return Illuminate\\Database\\Eloquent\\Relations\\HasMany but returns Illuminate\\Database\\Query\\Builder\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/AssessmentVersion.php
+
+		-
+			message: '#^Method App\\Models\\Question\:\:options\(\) should return Illuminate\\Database\\Eloquent\\Relations\\HasMany but returns Illuminate\\Database\\Query\\Builder\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Question.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Assessment\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/AssessmentPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 8
+			path: app/Policies/AssessmentPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Policies/AssessmentVersionPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$student_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/SubmissionPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/SubmissionPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Policies/SubmissionPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$revision\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/AssessmentCompletionOutboxRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$assessment_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/AssessmentCompletionOutboxRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$assessment_version_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/AssessmentCompletionOutboxRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/AssessmentCompletionOutboxRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AssessmentCompletionOutboxRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Assessment\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 7
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Assessment\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$discarded_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 9
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$instructions\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$language_code\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$lock_version\.$#'
+			identifier: property.notFound
+			count: 9
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$published_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$questions\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Question\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Cannot call method save\(\) on stdClass\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Method App\\Services\\AssessmentManagementService\:\:lockAssessment\(\) should return App\\Models\\Assessment but returns stdClass\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Method App\\Services\\AssessmentManagementService\:\:lockVersion\(\) should return App\\Models\\AssessmentVersion but returns stdClass\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Parameter \#1 \$version of method App\\Services\\AssessmentManagementService\:\:assertHasNoSubmissions\(\) expects App\\Models\\AssessmentVersion, stdClass given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/AssessmentManagementService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Answer\:\:\$selected_option_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AutomatedGradingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Question\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AutomatedGradingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Question\:\:\$points\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AutomatedGradingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$answers\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AutomatedGradingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$assessmentVersion\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AutomatedGradingService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Cache\\Repository\:\:lock\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/GradingCircuitBreaker.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_cycle_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GradingQueueDispatcher.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_dispatch_generation\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GradingQueueDispatcher.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$assessment_version_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GradingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_algorithm_version\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GradingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_attempts\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GradingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_rubric_snapshot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GradingService.php
+
+		-
+			message: '#^Cannot call method forceFill\(\) on stdClass\.$#'
+			identifier: method.nonObject
+			count: 15
+			path: app/Services/GradingService.php
+
+		-
+			message: '#^Cannot call method increment\(\) on stdClass\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/GradingService.php
+
+		-
+			message: '#^Parameter \#1 \$submission of method App\\Services\\AssessmentCompletionOutboxRecorder\:\:record\(\) expects App\\Models\\Submission, stdClass given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/GradingService.php
+
+		-
+			message: '#^Parameter \#1 \$submission of method App\\Services\\GradingQueueDispatcher\:\:dispatch\(\) expects App\\Models\\Submission, stdClass given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Services/GradingService.php
+
+		-
+			message: '#^Parameter \#1 \$submission of method App\\Services\\ReportingEventRecorder\:\:submission\(\) expects App\\Models\\Submission, stdClass given\.$#'
+			identifier: argument.type
+			count: 9
+			path: app/Services/GradingService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Answer\:\:\$selected_option_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/HttpGradingProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$answers\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/HttpGradingProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$assessmentVersion\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/HttpGradingProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$assessment_version_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/HttpGradingProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$grading_algorithm_version\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/HttpGradingProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/HttpGradingProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingBackfillService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$revision\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingBackfillService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$submission_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingBackfillService.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Services/ReportingBackfillService.php
+
+		-
+			message: '#^Parameter \#1 \$assessment of method App\\Services\\ReportingEventRecorder\:\:assessment\(\) expects App\\Models\\Assessment, stdClass given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Services/ReportingBackfillService.php
+
+		-
+			message: '#^Parameter \#1 \$submission of method App\\Services\\ReportingEventRecorder\:\:submission\(\) expects App\\Models\\Submission, stdClass given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Services/ReportingBackfillService.php
+
+		-
+			message: '#^Parameter \$result of method App\\Services\\ReportingEventRecorder\:\:submission\(\) expects App\\Models\\Result\|null, stdClass given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/ReportingBackfillService.php
+
+		-
+			message: '#^Access to constant class on an unknown class Illuminate\\Redis\\Connections\\ConnectionException\.$#'
+			identifier: class.notFound
+			count: 3
+			path: app/Services/ReportingCacheService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Cache\\Repository\:\:lock\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: app/Services/ReportingCacheService.php
+
+		-
+			message: '#^Caught class Illuminate\\Redis\\Connections\\ConnectionException not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: app/Services/ReportingCacheService.php
+
+		-
+			message: '#^Parameter \#1 \$store of method App\\Services\\ReportingCacheService\:\:populateOrWait\(\) expects Illuminate\\Cache\\Repository, Illuminate\\Contracts\\Cache\\Repository given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/ReportingCacheService.php
+
+		-
+			message: '#^Parameter \#1 \$store of method App\\Services\\ReportingCacheService\:\:read\(\) expects Illuminate\\Cache\\Repository, Illuminate\\Contracts\\Cache\\Repository given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/ReportingCacheService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Assessment\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$assessment_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$language_code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$published_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AssessmentVersion\:\:\$version_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$algorithm_version\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$graded_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$grading_method\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$grading_version\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$max_score\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$proficiency_level\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$revision\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Result\:\:\$score\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Cannot call method load\(\) on stdClass\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Cannot call method refresh\(\) on stdClass\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Services/ReportingEventRecorder.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: app/Services/ReportingReadService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between Illuminate\\Support\\Carbon\|null and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: app/Services/ReportingReadService.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Services/ReportingReconciliationService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Answer\:\:\$response_text\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Answer\:\:\$selected_option_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Assessment\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Question\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 9
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Question\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$active_assessment_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$active_student_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$assessment_version_id\.$#'
+			identifier: property.notFound
+			count: 6
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 15
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$submitted_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\SubmissionAnswerMutation\:\:\$applied_revision\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\SubmissionAnswerMutation\:\:\$payload_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\SubmissionAnswerState\:\:\$revision\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 13
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Support\\Collection\<int, stdClass\>\:\:modelKeys\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Cannot call method save\(\) on stdClass\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Method App\\Services\\StudentAssessmentService\:\:lockOwnedSubmission\(\) should return App\\Models\\Submission but returns stdClass\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Parameter \#1 \$relations of method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Assessment\>\:\:with\(\) expects array\<array\|\(Closure\(Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\)\: mixed\)\|string\>\|string, array\{latestPublishedVersion\: Closure\(Illuminate\\Database\\Eloquent\\Relations\\HasOne\)\: Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\} given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Parameter \#1 \$submission of method App\\Services\\ReportingEventRecorder\:\:submission\(\) expects App\\Models\\Submission, stdClass given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Parameter \#3 \$state of method App\\Services\\StudentAssessmentService\:\:currentAnswer\(\) expects App\\Models\\SubmissionAnswerState\|null, stdClass\|null given\.$#'
+			identifier: argument.type
+			count: 4
+			path: app/Services/StudentAssessmentService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>revision" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/StudentAssessmentService.php

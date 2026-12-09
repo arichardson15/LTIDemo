@@ -1,0 +1,298 @@
+@use './assessment-list';
+
+.version-label {
+  margin-bottom: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 0.25rem 0.6rem;
+  background: #edf2f7;
+  color: #48566a;
+  font-size: 0.78rem;
+  text-transform: capitalize;
+}
+
+.status[data-status='published'] {
+  color: #22653f;
+  background: #e7f5ed;
+}
+
+.status[data-status='discarded'] {
+  color: #7e4952;
+  background: #f7ebed;
+}
+
+.editor-card {
+  overflow: hidden;
+  border: 1px solid #e0e6ed;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(23 36 55 / 4%);
+}
+
+.metadata-section,
+.questions-section {
+  padding: 1.5rem;
+}
+
+.questions-section {
+  border-top: 1px solid #edf0f4;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.section-heading p {
+  max-width: 46rem;
+  margin: 0;
+  color: #68778b;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  color: #35445a;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid #cbd4df;
+  border-radius: 0.5rem;
+  color: #172437;
+  background: #fff;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.wide-field {
+  grid-column: 1 / -1;
+}
+
+.field-error {
+  color: #a33232;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.question-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.empty-questions {
+  padding: 2rem;
+  border: 1px dashed #cbd4df;
+  border-radius: 0.7rem;
+  color: #68778b;
+  text-align: center;
+}
+
+.empty-questions p {
+  margin: 0 0 0.4rem;
+}
+
+.editor-footer,
+.footer-actions,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.editor-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #edf0f4;
+  background: #fbfcfd;
+}
+
+.footer-actions {
+  justify-content: flex-end;
+}
+
+.primary-button,
+.secondary-button,
+.publish-button,
+.danger-outline-button,
+.danger-button {
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary-button {
+  color: #fff;
+  background: #205d97;
+}
+
+.secondary-button {
+  border-color: #cbd4df;
+  color: #34445a;
+  background: #fff;
+}
+
+.publish-button {
+  color: #fff;
+  background: #236a49;
+}
+
+.danger-outline-button {
+  border-color: #d7aaaa;
+  color: #963c3c;
+  background: #fff;
+}
+
+.danger-button {
+  color: #fff;
+  background: #9c3d3d;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.55rem;
+}
+
+.notice p {
+  margin: 0.3rem 0;
+}
+
+.published {
+  color: #22653f;
+  background: #e7f5ed;
+}
+
+.discarded {
+  color: #7e4952;
+  background: #f7ebed;
+}
+
+.conflict {
+  color: #794b0b;
+  background: #fff5df;
+}
+
+.error {
+  color: #8d3939;
+  background: #fff0f0;
+}
+
+.text-button {
+  border: 0;
+  padding: 0.3rem;
+  color: #2464a8;
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.state-message {
+  padding: 3rem 1.5rem;
+  color: #68778b;
+  text-align: center;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(16 28 44 / 48%);
+}
+
+.confirm-dialog {
+  width: min(460px, 100%);
+  padding: 1.5rem;
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 0.65rem;
+  color: #172437;
+  font-size: 1.2rem;
+}
+
+.confirm-dialog p {
+  color: #596a80;
+  line-height: 1.55;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 700px) {
+  .page-header,
+  .section-heading,
+  .editor-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .metadata-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide-field {
+    grid-column: auto;
+  }
+
+  .footer-actions {
+    justify-content: stretch;
+    flex-wrap: wrap;
+  }
+
+  .footer-actions > button {
+    flex: 1 1 auto;
+  }
+}

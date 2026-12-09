@@ -1,0 +1,52 @@
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="login-title">
+    <a class="brand" routerLink="/" aria-label="LTIDemo home">
+      LTI<span>Demo</span>
+    </a>
+    <p class="eyebrow">LANGUAGE PROFICIENCY ASSESSMENT</p>
+    <h1 id="login-title">Sign in</h1>
+    <p class="intro">Use your LTIDemo account to continue.</p>
+    @if (sessionNotice()) {
+      <p class="session-notice" role="status">{{ sessionNotice() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        autocomplete="username"
+        formControlName="email"
+        [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched"
+      />
+      @if (form.controls.email.invalid && form.controls.email.touched) {
+        <p class="field-error" role="alert">Enter a valid email address.</p>
+      }
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        formControlName="password"
+        [attr.aria-invalid]="form.controls.password.invalid && form.controls.password.touched"
+      />
+      @if (form.controls.password.invalid && form.controls.password.touched) {
+        <p class="field-error" role="alert">Password is required.</p>
+      }
+
+      @if (errorMessage()) {
+        <p class="form-error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Signing in…' : 'Sign in' }}
+      </button>
+      @if (isSubmitting()) {
+        <p class="loading" role="status">Signing in securely…</p>
+      }
+    </form>
+
+    <p class="demo-note">Registration is not available.</p>
+  </section>
+</main>

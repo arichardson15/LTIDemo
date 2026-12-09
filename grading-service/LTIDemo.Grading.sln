@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LTIDemo.Grading.Api", "src/LTIDemo.Grading.Api/LTIDemo.Grading.Api.csproj", "{49B7A43F-D4C6-46B0-9ED4-43193BA1B4DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LTIDemo.Grading.Tests", "tests/LTIDemo.Grading.Tests/LTIDemo.Grading.Tests.csproj", "{B11D48E6-155E-4F85-9F4A-8DAA02F0FD30}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{49B7A43F-D4C6-46B0-9ED4-43193BA1B4DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{49B7A43F-D4C6-46B0-9ED4-43193BA1B4DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{49B7A43F-D4C6-46B0-9ED4-43193BA1B4DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{49B7A43F-D4C6-46B0-9ED4-43193BA1B4DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B11D48E6-155E-4F85-9F4A-8DAA02F0FD30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B11D48E6-155E-4F85-9F4A-8DAA02F0FD30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B11D48E6-155E-4F85-9F4A-8DAA02F0FD30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B11D48E6-155E-4F85-9F4A-8DAA02F0FD30}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

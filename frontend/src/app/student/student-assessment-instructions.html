@@ -1,0 +1,56 @@
+<main class="student-page">
+  <a class="back-link" routerLink="/student">← Back to assessments</a>
+
+  @if (loading()) {
+    <p class="state" role="status">Loading assessment instructions…</p>
+  } @else if (error() && !assessment()) {
+    <div class="notice error" role="alert">{{ error() }}</div>
+  } @else if (assessment(); as item) {
+    <article class="instructions-card">
+      <p class="eyebrow">{{ item.language_code }} · VERSION {{ item.version_number }}</p>
+      <h1>{{ item.title }}</h1>
+      @if (item.description) { <p class="description">{{ item.description }}</p> }
+
+      <section aria-labelledby="instructions-title">
+        <h2 id="instructions-title">Instructions</h2>
+        @if (item.instructions) {
+          <p class="instructions">{{ item.instructions }}</p>
+        } @else {
+          <p class="muted">No additional instructions have been provided.</p>
+        }
+      </section>
+
+      <div class="assessment-facts">
+        <span>{{ item.questions_count }} questions</span>
+        <span>Language: {{ item.language_code }}</span>
+        <span>Multiple attempts are allowed</span>
+      </div>
+
+      @if (attempts().length > 0) {
+        <section class="attempt-history" aria-labelledby="previous-attempts-title">
+          <h2 id="previous-attempts-title">Your attempts</h2>
+          <ul>
+            @for (attempt of attempts(); track attempt.id) {
+              <li>
+                Attempt {{ attempt.attempt_number }} · version {{ attempt.version_number }} ·
+                <span class="status" [attr.data-status]="attempt.status">{{ attempt.status.replace('_', ' ') }}</span>
+                @if (attempt.status === 'in_progress') {
+                  <a [routerLink]="['/student/submissions', attempt.id]">Resume</a>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+      @if (historyError()) {
+        <p class="notice error" role="alert">{{ historyError() }}</p>
+      }
+
+      @if (error()) { <p class="notice error" role="alert">{{ error() }}</p> }
+      <button class="primary-button" type="button" [disabled]="starting()" (click)="startOrResume()">
+        {{ starting() ? 'Opening attempt…' : 'Start or resume assessment' }}
+      </button>
+      <p class="muted">Your progress is saved to your account as answers are autosaved.</p>
+    </article>
+  }
+</main>

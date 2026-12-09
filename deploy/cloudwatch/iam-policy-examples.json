@@ -1,0 +1,38 @@
+{
+  "executionRoleLogs": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+        "Resource": "arn:aws:logs:us-east-1:123456789012:log-group:/ltidemo/production/*:log-stream:*"
+      }
+    ]
+  },
+  "applicationMetricPublisher": {
+    "Version": "2012-10-17",
+    "Statement": [],
+    "Note": "No PutMetricData permission is required for EMF emitted to stdout. Application task roles should not receive CloudWatch Logs delivery permissions."
+  },
+  "lambdaLogging": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+        "Resource": "arn:aws:logs:us-east-1:123456789012:log-group:/aws/lambda/ltidemo-assessment-completion:*"
+      }
+    ]
+  },
+  "readOnlyOperations": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["logs:FilterLogEvents", "logs:StartQuery", "logs:GetQueryResults", "cloudwatch:GetMetricData", "cloudwatch:DescribeAlarms"],
+        "Resource": "*"
+      }
+    ],
+    "Note": "Scope log groups, dashboards, and alarms further in the production monitoring account."
+  }
+}

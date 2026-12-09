@@ -1,0 +1,52 @@
+name: Dependency and source security
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  schedule:
+    - cron: "23 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scanners:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: npm production dependency audit
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+      - name: Lambda dependency audit
+        working-directory: lambda/assessment-completion
+        run: npm audit --omit=dev --audit-level=high
+      - name: Composer production dependency audit
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE/backend:/app" -w /app composer:2.8.12 \
+            composer audit --locked --no-dev --no-interaction
+      - name: NuGet vulnerability audit
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src/grading-service mcr.microsoft.com/dotnet/sdk:10.0 \
+            sh -lc 'dotnet restore --locked-mode LTIDemo.Grading.sln && dotnet list LTIDemo.Grading.sln package --vulnerable --include-transitive'
+      - name: Trivy filesystem scan
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed=false --exit-code 1 /src
+      - name: Trivy infrastructure scan
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            config --severity HIGH,CRITICAL --exit-code 1 /src
+      - name: Gitleaks credential scan
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.2@sha256:b5918eb91b8d2473cec722f066abb4352e4ffdc4ec9f4283ec143aba9ec9eb4 \
+            detect --source=/repo --no-banner --redact --exit-code 1

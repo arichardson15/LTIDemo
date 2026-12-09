@@ -1,0 +1,61 @@
+{
+  "family": "ltidemo-reporting-worker",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::123456789012:role/ltidemo-ecs-execution",
+  "taskRoleArn": "arn:aws:iam::123456789012:role/ltidemo-reporting-worker-task",
+  "containerDefinitions": [
+    {
+      "name": "reporting-worker",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/ltidemo-php@sha256:REPLACE_WITH_DIGEST",
+      "essential": true,
+      "stopTimeout": 30,
+      "readonlyRootFilesystem": false,
+      "command": ["php", "artisan", "reporting:consume", "--sleep=2", "--batch=50", "--no-interaction"],
+      "environment": [
+        {"name": "APP_ENV", "value": "production"},
+        {"name": "APP_DEBUG", "value": "false"},
+        {"name": "APP_RUNTIME_CONFIG_CACHE", "value": "true"},
+        {"name": "OBSERVABILITY_SERVICE", "value": "reporting-worker"},
+        {"name": "APP_VERSION", "value": "REPLACE_WITH_IMAGE_VERSION"},
+        {"name": "LOG_CHANNEL", "value": "stderr"},
+        {"name": "LOG_STACK", "value": "stderr"},
+        {"name": "DB_CONNECTION", "value": "mysql"},
+        {"name": "REPORTING_DB_ENCRYPT", "value": "yes"},
+        {"name": "REPORTING_DB_TRUST_SERVER_CERTIFICATE", "value": "false"},
+        {"name": "REPORTING_DB_LOGIN_TIMEOUT", "value": "3"},
+        {"name": "REPORTING_DB_QUERY_TIMEOUT", "value": "5"}
+      ],
+      "secrets": [
+        {"name": "APP_KEY", "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ltidemo/app-key"},
+        {"name": "DB_HOST", "valueFrom": "arn:aws:ssm:us-east-1:123456789012:parameter/ltidemo/mysql-host"},
+        {"name": "DB_DATABASE", "valueFrom": "arn:aws:ssm:us-east-1:123456789012:parameter/ltidemo/mysql-database"},
+        {"name": "DB_USERNAME", "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ltidemo/mysql-writer"},
+        {"name": "DB_PASSWORD", "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ltidemo/mysql-writer"},
+        {"name": "REPORTING_DB_HOST", "valueFrom": "arn:aws:ssm:us-east-1:123456789012:parameter/ltidemo/sqlserver-host"},
+        {"name": "REPORTING_DB_DATABASE", "valueFrom": "arn:aws:ssm:us-east-1:123456789012:parameter/ltidemo/sqlserver-database"},
+        {"name": "REPORTING_WRITER_DB_USERNAME", "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ltidemo/sqlserver-writer"},
+        {"name": "REPORTING_WRITER_DB_PASSWORD", "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ltidemo/sqlserver-writer"}
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "php /var/www/html/bin/check-long-running-process.php reporting:consume"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 20
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ltidemo/production/reporting-worker",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "reporting",
+          "mode": "non-blocking",
+          "max-buffer-size": "4m"
+        }
+      }
+    }
+  ]
+}

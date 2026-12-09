@@ -1,0 +1,148 @@
+{
+  "description": "Illustrative alarms. Thresholds are initial unvalidated operational assumptions.",
+  "alarms": [
+    {
+      "name": "ltidemo-api-5xx-rate",
+      "severity": "critical",
+      "metricMath": "100 * errors / MAX([requests, 1])",
+      "dimensions": {
+        "Environment": "production",
+        "Service": "api",
+        "RouteGroup": "api",
+        "StatusClass": "5xx"
+      },
+      "metricReferences": {
+        "errors": "ApiServerErrorCount",
+        "requests": "RequestCount"
+      },
+      "periodSeconds": 60,
+      "evaluationPeriods": 5,
+      "datapointsToAlarm": 3,
+      "treatMissingData": "notBreaching",
+      "response": "Investigate API logs, ALB target health, dependency failures, and recent deployment."
+    },
+    {
+      "name": "ltidemo-api-latency-p95",
+      "severity": "warning",
+      "metric": "RequestDuration",
+      "dimensions": {
+        "Environment": "production",
+        "Service": "api",
+        "RouteGroup": "api",
+        "StatusClass": "5xx"
+      },
+      "statistic": "p95",
+      "periodSeconds": 60,
+      "evaluationPeriods": 5,
+      "datapointsToAlarm": 3,
+      "threshold": 1000,
+      "unit": "Milliseconds",
+      "treatMissingData": "notBreaching",
+      "response": "Check database connections, downstream grading, ALB latency, and deployment health."
+    },
+    {
+      "name": "ltidemo-grading-queue-age",
+      "severity": "warning",
+      "metric": "OldestAgeSeconds",
+      "dimensions": {
+        "Environment": "production",
+        "Service": "scheduler",
+        "Outbox": "GradingOutbox",
+        "Outcome": "available"
+      },
+      "statistic": "Maximum",
+      "periodSeconds": 60,
+      "evaluationPeriods": 10,
+      "datapointsToAlarm": 5,
+      "threshold": 300,
+      "treatMissingData": "breaching",
+      "response": "Use grading:status; evaluate downstream capacity before scaling workers."
+    },
+    {
+      "name": "ltidemo-grading-dlq-nonempty",
+      "severity": "critical",
+      "namespace": "AWS/SQS",
+      "metric": "ApproximateNumberOfMessagesVisible",
+      "statistic": "Maximum",
+      "periodSeconds": 60,
+      "evaluationPeriods": 5,
+      "datapointsToAlarm": 1,
+      "threshold": 1,
+      "treatMissingData": "notBreaching",
+      "response": "Inspect DLQ messages and fencing state; do not purge or blindly redrive."
+    },
+    {
+      "name": "ltidemo-circuit-breaker-open",
+      "severity": "critical",
+      "metric": "CircuitBreakerOpen",
+      "dimensions": {
+        "Environment": "production",
+        "Service": "scheduler",
+        "Dependency": "grading-service",
+        "Outcome": "open"
+      },
+      "statistic": "Maximum",
+      "periodSeconds": 60,
+      "evaluationPeriods": 3,
+      "datapointsToAlarm": 2,
+      "threshold": 1,
+      "treatMissingData": "breaching",
+      "response": "Investigate external grading-service health and use grading:status before intervention."
+    },
+    {
+      "name": "ltidemo-collector-heartbeat-missing",
+      "severity": "warning",
+      "metric": "CollectorHeartbeat",
+      "statistic": "Minimum",
+      "periodSeconds": 60,
+      "evaluationPeriods": 5,
+      "datapointsToAlarm": 3,
+      "threshold": 1,
+      "treatMissingData": "breaching",
+      "response": "Check scheduler health and observability:snapshot logs; missing telemetry is not healthy state."
+    },
+    {
+      "name": "ltidemo-reporting-lag",
+      "severity": "warning",
+      "metric": "OldestAgeSeconds",
+      "dimensions": {
+        "Environment": "production",
+        "Service": "scheduler",
+        "Outbox": "ReportingOutbox",
+        "Outcome": "available"
+      },
+      "statistic": "Maximum",
+      "periodSeconds": 60,
+      "evaluationPeriods": 10,
+      "datapointsToAlarm": 5,
+      "threshold": 300,
+      "treatMissingData": "breaching",
+      "response": "Use reporting:status and inspect SQL Server/reporting consumer boundaries."
+    }
+    ,
+    {
+      "name": "ltidemo-reporting-freshness-unavailable",
+      "severity": "critical",
+      "metric": "ReportingFreshnessAvailable",
+      "dimensions": {
+        "Environment": "production",
+        "Service": "scheduler",
+        "Dependency": "sqlserver",
+        "Outcome": "unavailable"
+      },
+      "statistic": "Minimum",
+      "periodSeconds": 60,
+      "evaluationPeriods": 5,
+      "datapointsToAlarm": 3,
+      "threshold": 1,
+      "comparison": "LessThanThreshold",
+      "treatMissingData": "breaching",
+      "response": "Inspect reporting:status and SQL Server connectivity; unavailable freshness is not current reporting."
+    }
+  ],
+  "compositeAlarmGuidance": [
+    "Suppress queue-age warning notifications while a confirmed shared database outage is active.",
+    "Do not suppress API 5xx or task-availability alarms solely because a dependency alarm is open.",
+    "DLQ and stranded-submission alarms remain actionable even during worker-saturation alarms."
+  ]
+}

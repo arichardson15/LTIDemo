@@ -1,0 +1,45 @@
+{
+  "family": "ltidemo-grading-service",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::123456789012:role/ltidemo-ecs-execution",
+  "taskRoleArn": "arn:aws:iam::123456789012:role/ltidemo-grading-service-task",
+  "containerDefinitions": [
+    {
+      "name": "grading-service",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/ltidemo-grading-service@sha256:REPLACE_WITH_DIGEST",
+      "essential": true,
+      "stopTimeout": 20,
+      "readonlyRootFilesystem": true,
+      "portMappings": [{"containerPort": 8080, "hostPort": 8080, "protocol": "tcp"}],
+      "environment": [
+        {"name": "ASPNETCORE_ENVIRONMENT", "value": "Production"},
+        {"name": "OBSERVABILITY_SERVICE", "value": "grading-service"},
+        {"name": "APP_VERSION", "value": "REPLACE_WITH_IMAGE_VERSION"},
+        {"name": "ServiceAuthentication__RequireAuthentication", "value": "true"}
+      ],
+      "secrets": [
+        {"name": "ServiceAuthentication__BearerToken", "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ltidemo/grading-service-token"}
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8080/health/ready"],
+        "interval": 10,
+        "timeout": 3,
+        "retries": 3,
+        "startPeriod": 15
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ltidemo/production/grading-service",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "grading-service",
+          "mode": "non-blocking",
+          "max-buffer-size": "4m"
+        }
+      }
+    }
+  ]
+}

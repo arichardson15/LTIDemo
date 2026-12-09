@@ -1,0 +1,40 @@
+{
+  "description": "Illustrative CloudWatch log groups. Create separately from ECS task execution.",
+  "groups": [
+    {
+      "name": "/ltidemo/production/api",
+      "retentionInDays": 30,
+      "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/REPLACE_WITH_LOG_KEY"
+    },
+    {
+      "name": "/ltidemo/production/nginx",
+      "retentionInDays": 30,
+      "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/REPLACE_WITH_LOG_KEY"
+    },
+    {
+      "name": "/ltidemo/production/grading-worker",
+      "retentionInDays": 30,
+      "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/REPLACE_WITH_LOG_KEY"
+    },
+    {
+      "name": "/ltidemo/production/reporting-worker",
+      "retentionInDays": 30,
+      "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/REPLACE_WITH_LOG_KEY"
+    },
+    {
+      "name": "/ltidemo/production/grading-service",
+      "retentionInDays": 30,
+      "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/REPLACE_WITH_LOG_KEY"
+    },
+    {
+      "name": "/ltidemo/production/lambda/assessment-completion",
+      "retentionInDays": 30,
+      "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/REPLACE_WITH_LOG_KEY"
+    }
+  ],
+  "notes": [
+    "Log groups are placeholders and must not be created by application containers.",
+    "CloudWatch Logs encryption, retention, access policy, and deletion policy require production approval.",
+    "ECS non-blocking awslogs delivery uses a bounded buffer; log loss is possible during destination or task failure."
+  ]
+}

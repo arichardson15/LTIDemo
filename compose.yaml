@@ -6,9 +6,311 @@ services:
     image: ltidemo-php:local
     volumes:
       - ./backend:/var/www/html
+    environment:
+      GRADING_PROVIDER: http
+      GRADING_SERVICE_URL: http://grading-service:8080
+      GRADING_SERVICE_BEARER_TOKEN: ${GRADING_SERVICE_BEARER_TOKEN:?Set GRADING_SERVICE_BEARER_TOKEN}
+      REPORTING_DB_HOST: sqlserver
+      REPORTING_DB_DATABASE: ${REPORTING_DB_DATABASE:-ltidemo_reporting}
+      REPORTING_DB_USERNAME: ${REPORTING_DB_USERNAME:-ltidemo_reporting_reader}
+      REPORTING_DB_PASSWORD: ${REPORTING_DB_PASSWORD:?Set REPORTING_DB_PASSWORD}
+      REPORTING_DB_ENCRYPT: ${REPORTING_DB_ENCRYPT:-yes}
+      REPORTING_DB_TRUST_SERVER_CERTIFICATE: ${REPORTING_DB_TRUST_SERVER_CERTIFICATE:-true}
+      REPORTING_DB_LOGIN_TIMEOUT: ${REPORTING_DB_LOGIN_TIMEOUT:-3}
+      REPORTING_DB_QUERY_TIMEOUT: ${REPORTING_DB_QUERY_TIMEOUT:-5}
+      REPORTING_CACHE_ENABLED: ${REPORTING_CACHE_ENABLED:-true}
+      REPORTING_CACHE_REDIS_HOST: redis
+      REPORTING_CACHE_REDIS_PORT: 6379
+      REPORTING_CACHE_REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+      REPORTING_CACHE_CONNECT_TIMEOUT_SECONDS: ${REPORTING_CACHE_CONNECT_TIMEOUT_SECONDS:-0.25}
+      REPORTING_CACHE_READ_TIMEOUT_SECONDS: ${REPORTING_CACHE_READ_TIMEOUT_SECONDS:-0.25}
+      REPORTING_CACHE_TTL_SECONDS: ${REPORTING_CACHE_TTL_SECONDS:-60}
+      REPORTING_CACHE_TTL_JITTER_SECONDS: ${REPORTING_CACHE_TTL_JITTER_SECONDS:-15}
+      REPORTING_CACHE_LOCK_SECONDS: ${REPORTING_CACHE_LOCK_SECONDS:-15}
+      REPORTING_CACHE_WAIT_MILLISECONDS: ${REPORTING_CACHE_WAIT_MILLISECONDS:-750}
+      REPORTING_CACHE_FALLBACK_LOCK_SECONDS: ${REPORTING_CACHE_FALLBACK_LOCK_SECONDS:-7}
+      REPORTING_CACHE_NAMESPACE: ${REPORTING_CACHE_NAMESPACE:-reporting:v1}
+      REPORTING_DATE_RANGE_LIMIT_DAYS: ${REPORTING_DATE_RANGE_LIMIT_DAYS:-366}
+      REPORTING_SLOW_QUERY_MILLISECONDS: ${REPORTING_SLOW_QUERY_MILLISECONDS:-500}
+      GRADING_TRANSPORT: ${GRADING_TRANSPORT:-database}
+      ASSESSMENT_COMPLETION_EVENTS_ENABLED: ${ASSESSMENT_COMPLETION_EVENTS_ENABLED:-false}
+      ASSESSMENT_COMPLETION_SQS_QUEUE: ${ASSESSMENT_COMPLETION_SQS_QUEUE:-assessment-completed}
     depends_on:
       mysql:
         condition: service_healthy
+    networks:
+      - ltidemo
+
+  redis:
+    image: redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+      REDIS_MAXMEMORY: ${REDIS_MAXMEMORY:-128mb}
+    command:
+      - sh
+      - -c
+      - exec redis-server --requirepass "$$REDIS_PASSWORD" --maxmemory "$$REDIS_MAXMEMORY" --maxmemory-policy allkeys-lru --save "" --appendonly no
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - ltidemo
+
+  queue-worker:
+    image: ltidemo-php:local
+    working_dir: /var/www/html
+    command:
+      - php
+      - artisan
+      - queue:work
+      - database
+      - --queue=grading
+      - --sleep=2
+      - --tries=15
+      - --timeout=45
+      - --max-time=3600
+      - --no-interaction
+    environment:
+      QUEUE_CONNECTION: database
+      GRADING_TRANSPORT: ${GRADING_TRANSPORT:-database}
+      GRADING_PROVIDER: http
+      GRADING_SERVICE_URL: http://grading-service:8080
+      GRADING_SERVICE_BEARER_TOKEN: ${GRADING_SERVICE_BEARER_TOKEN:?Set GRADING_SERVICE_BEARER_TOKEN}
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+      grading-service:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "php", "/var/www/html/bin/check-long-running-process.php", "queue:work"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - ltidemo
+
+  grading-service:
+    build:
+      context: ./grading-service
+      dockerfile: Dockerfile
+    image: ltidemo-grading-service:local
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ServiceAuthentication__RequireAuthentication: "true"
+      ServiceAuthentication__BearerToken: ${GRADING_SERVICE_BEARER_TOKEN:?Set GRADING_SERVICE_BEARER_TOKEN}
+    expose:
+      - "8080"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 20s
+    networks:
+      - ltidemo
+
+  scheduler:
+    image: ltidemo-php:local
+    working_dir: /var/www/html
+    command:
+      - php
+      - artisan
+      - schedule:work
+      - --no-interaction
+    environment:
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "php", "/var/www/html/bin/check-long-running-process.php", "schedule:work"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - ltidemo
+
+  reporting-worker:
+    image: ltidemo-php:local
+    working_dir: /var/www/html
+    command:
+      - php
+      - artisan
+      - reporting:consume
+      - --sleep=2
+      - --batch=50
+      - --no-interaction
+    environment:
+      DB_CONNECTION: mysql
+      QUEUE_CONNECTION: database
+      REPORTING_DB_HOST: sqlserver
+      REPORTING_DB_DATABASE: ${REPORTING_DB_DATABASE:-ltidemo_reporting}
+      REPORTING_DB_USERNAME: ${REPORTING_DB_USERNAME:-ltidemo_reporting_reader}
+      REPORTING_DB_PASSWORD: ${REPORTING_DB_PASSWORD:?Set REPORTING_DB_PASSWORD}
+      REPORTING_WRITER_DB_USERNAME: ${REPORTING_WRITER_DB_USERNAME:-ltidemo_reporting_writer}
+      REPORTING_WRITER_DB_PASSWORD: ${REPORTING_WRITER_DB_PASSWORD:?Set REPORTING_WRITER_DB_PASSWORD}
+      REPORTING_DB_ENCRYPT: ${REPORTING_DB_ENCRYPT:-yes}
+      REPORTING_DB_TRUST_SERVER_CERTIFICATE: ${REPORTING_DB_TRUST_SERVER_CERTIFICATE:-true}
+      REPORTING_DB_LOGIN_TIMEOUT: ${REPORTING_DB_LOGIN_TIMEOUT:-3}
+      REPORTING_DB_QUERY_TIMEOUT: ${REPORTING_DB_QUERY_TIMEOUT:-5}
+      REPORTING_OUTBOX_MAX_ATTEMPTS: ${REPORTING_OUTBOX_MAX_ATTEMPTS:-8}
+      REPORTING_OUTBOX_LEASE_SECONDS: ${REPORTING_OUTBOX_LEASE_SECONDS:-90}
+      REPORTING_OUTBOX_BATCH_SIZE: ${REPORTING_OUTBOX_BATCH_SIZE:-50}
+      REPORTING_OUTBOX_RETRY_BASE_SECONDS: ${REPORTING_OUTBOX_RETRY_BASE_SECONDS:-5}
+      REPORTING_OUTBOX_RETRY_CAP_SECONDS: ${REPORTING_OUTBOX_RETRY_CAP_SECONDS:-900}
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+      sqlserver:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    networks:
+      - ltidemo
+
+  elasticmq:
+    image: softwaremill/elasticmq-native:1.7.1@sha256:e4580ab9ad1bd5cd37b4ba04911bc5ccc8cd2d9ab4de56ece65acee71c24e05c
+    profiles: ["sqs"]
+    environment:
+      GRADING_SQS_VISIBILITY_TIMEOUT: ${GRADING_SQS_VISIBILITY_TIMEOUT:-90}
+      GRADING_SQS_LONG_POLL_SECONDS: ${GRADING_SQS_LONG_POLL_SECONDS:-20}
+      GRADING_SQS_MAX_RECEIVE_COUNT: ${GRADING_SQS_MAX_RECEIVE_COUNT:-15}
+      ASSESSMENT_COMPLETION_SQS_VISIBILITY_TIMEOUT: ${ASSESSMENT_COMPLETION_SQS_VISIBILITY_TIMEOUT:-60}
+      ASSESSMENT_COMPLETION_SQS_LONG_POLL_SECONDS: ${ASSESSMENT_COMPLETION_SQS_LONG_POLL_SECONDS:-20}
+      ASSESSMENT_COMPLETION_SQS_MAX_RECEIVE_COUNT: ${ASSESSMENT_COMPLETION_SQS_MAX_RECEIVE_COUNT:-5}
+    volumes:
+      - ./docker/elasticmq/elasticmq.conf:/opt/elasticmq.conf:ro
+    expose:
+      - "9324"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- 'http://localhost:9324/?Action=ListQueues' >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - ltidemo
+
+  sqs-grading-worker:
+    image: ltidemo-php:local
+    profiles: ["sqs"]
+    working_dir: /var/www/html
+    command:
+      - php
+      - artisan
+      - queue:work
+      - grading_sqs
+      - --queue=${GRADING_SQS_QUEUE:-grading}
+      - --sleep=2
+      - --tries=0
+      - --timeout=45
+      - --max-time=3600
+      - --no-interaction
+    environment:
+      DB_CONNECTION: mysql
+      QUEUE_CONNECTION: database
+      GRADING_TRANSPORT: ${GRADING_TRANSPORT:-database}
+      GRADING_PROVIDER: http
+      GRADING_SERVICE_URL: http://grading-service:8080
+      GRADING_SERVICE_BEARER_TOKEN: ${GRADING_SERVICE_BEARER_TOKEN:?Set GRADING_SERVICE_BEARER_TOKEN}
+      GRADING_SQS_ACCESS_KEY: ${GRADING_SQS_ACCESS_KEY:-test}
+      GRADING_SQS_SECRET_KEY: ${GRADING_SQS_SECRET_KEY:-test}
+      GRADING_SQS_URL_PREFIX: ${GRADING_SQS_URL_PREFIX:-http://elasticmq:9324/000000000000}
+      GRADING_SQS_ENDPOINT: ${GRADING_SQS_ENDPOINT:-http://elasticmq:9324}
+      GRADING_SQS_QUEUE: ${GRADING_SQS_QUEUE:-grading}
+      GRADING_SQS_DLQ: ${GRADING_SQS_DLQ:-grading-dlq}
+      GRADING_SQS_REGION: ${GRADING_SQS_REGION:-us-east-1}
+      GRADING_SQS_HTTP_TIMEOUT_SECONDS: ${GRADING_SQS_HTTP_TIMEOUT_SECONDS:-25}
+      GRADING_SQS_CONNECT_TIMEOUT_SECONDS: ${GRADING_SQS_CONNECT_TIMEOUT_SECONDS:-2}
+      GRADING_SQS_SDK_RETRIES: ${GRADING_SQS_SDK_RETRIES:-0}
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+      grading-service:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 60s
+    networks:
+      - ltidemo
+
+  sqs-outbox-publisher:
+    image: ltidemo-php:local
+    profiles: ["sqs"]
+    working_dir: /var/www/html
+    command:
+      - php
+      - artisan
+      - sqs:outbox:publish
+      - --type=all
+      - --batch=50
+      - --no-interaction
+    environment:
+      DB_CONNECTION: mysql
+      GRADING_TRANSPORT: ${GRADING_TRANSPORT:-database}
+      ASSESSMENT_COMPLETION_EVENTS_ENABLED: ${ASSESSMENT_COMPLETION_EVENTS_ENABLED:-false}
+      GRADING_SQS_ACCESS_KEY: ${GRADING_SQS_ACCESS_KEY:-test}
+      GRADING_SQS_SECRET_KEY: ${GRADING_SQS_SECRET_KEY:-test}
+      GRADING_SQS_URL_PREFIX: ${GRADING_SQS_URL_PREFIX:-http://elasticmq:9324/000000000000}
+      GRADING_SQS_ENDPOINT: ${GRADING_SQS_ENDPOINT:-http://elasticmq:9324}
+      GRADING_SQS_QUEUE: ${GRADING_SQS_QUEUE:-grading}
+      GRADING_SQS_REGION: ${GRADING_SQS_REGION:-us-east-1}
+      ASSESSMENT_COMPLETION_SQS_QUEUE: ${ASSESSMENT_COMPLETION_SQS_QUEUE:-assessment-completed}
+      GRADING_SQS_HTTP_TIMEOUT_SECONDS: ${GRADING_SQS_HTTP_TIMEOUT_SECONDS:-25}
+      GRADING_SQS_CONNECT_TIMEOUT_SECONDS: ${GRADING_SQS_CONNECT_TIMEOUT_SECONDS:-2}
+      GRADING_SQS_SDK_RETRIES: ${GRADING_SQS_SDK_RETRIES:-0}
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    networks:
+      - ltidemo
+
+  localstack:
+    image: localstack/localstack:2026.11.1@sha256:731df9eb676c93f8f03e3dc14bb0f1b96ba6e77e0b0f5c46f730189686a80f56
+    profiles: ["localstack"]
+    environment:
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:-}
+      SERVICES: sqs,lambda
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+      PERSISTENCE: "0"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    expose:
+      - "4566"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "curl -fsS http://localhost:4566/_localstack/health >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    restart: unless-stopped
     networks:
       - ltidemo
 
@@ -21,6 +323,7 @@ services:
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - php
+    restart: unless-stopped
     networks:
       - ltidemo
 
@@ -39,6 +342,82 @@ services:
       timeout: 5s
       retries: 20
       start_period: 30s
+    networks:
+      - ltidemo
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}
+      SQLCMDPASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}
+      MSSQL_MEMORY_LIMIT_MB: ${MSSQL_MEMORY_LIMIT_MB:-2048}
+    volumes:
+      - reporting_sqlserver_data:/var/opt/mssql
+    expose:
+      - "1433"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -Q "SELECT 1" -b >/dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 45s
+    restart: unless-stopped
+    stop_grace_period: 60s
+    networks:
+      - ltidemo
+
+  reporting-migrator:
+    image: ltidemo-php:local
+    profiles: ["reporting-tools"]
+    working_dir: /var/www/html
+    command:
+      - php
+      - artisan
+      - migrate
+      - --database=reporting_admin
+      - --path=database/migrations/reporting
+      - --force
+      - --no-interaction
+    environment:
+      REPORTING_DB_HOST: sqlserver
+      REPORTING_DB_DATABASE: ${REPORTING_DB_DATABASE:-ltidemo_reporting}
+      REPORTING_ADMIN_DB_USERNAME: ${REPORTING_ADMIN_DB_USERNAME:?Set REPORTING_ADMIN_DB_USERNAME}
+      REPORTING_ADMIN_DB_PASSWORD: ${REPORTING_ADMIN_DB_PASSWORD:?Set REPORTING_ADMIN_DB_PASSWORD}
+      REPORTING_DB_ENCRYPT: ${REPORTING_DB_ENCRYPT:-yes}
+      REPORTING_DB_TRUST_SERVER_CERTIFICATE: ${REPORTING_DB_TRUST_SERVER_CERTIFICATE:-true}
+      REPORTING_DB_LOGIN_TIMEOUT: ${REPORTING_DB_LOGIN_TIMEOUT:-3}
+      REPORTING_DB_QUERY_TIMEOUT: ${REPORTING_DB_QUERY_TIMEOUT:-30}
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - ltidemo
+
+  sqlserver-provisioner:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    profiles: ["reporting-tools"]
+    entrypoint: ["/bin/bash", "/opt/reporting/provision-reporting.sh"]
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}
+      SQLCMDPASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}
+      REPORTING_DB_DATABASE: ${REPORTING_DB_DATABASE:-ltidemo_reporting}
+      REPORTING_ADMIN_DB_USERNAME: ${REPORTING_ADMIN_DB_USERNAME:?Set REPORTING_ADMIN_DB_USERNAME}
+      REPORTING_ADMIN_DB_PASSWORD: ${REPORTING_ADMIN_DB_PASSWORD:?Set REPORTING_ADMIN_DB_PASSWORD}
+      REPORTING_WRITER_DB_USERNAME: ${REPORTING_WRITER_DB_USERNAME:?Set REPORTING_WRITER_DB_USERNAME}
+      REPORTING_WRITER_DB_PASSWORD: ${REPORTING_WRITER_DB_PASSWORD:?Set REPORTING_WRITER_DB_PASSWORD}
+      REPORTING_DB_USERNAME: ${REPORTING_DB_USERNAME:-ltidemo_reporting_reader}
+      REPORTING_DB_PASSWORD: ${REPORTING_DB_PASSWORD:?Set REPORTING_DB_PASSWORD}
+    volumes:
+      - ./docker/sqlserver/provision-reporting.sh:/opt/reporting/provision-reporting.sh:ro
+    depends_on:
+      sqlserver:
+        condition: service_healthy
     networks:
       - ltidemo
 
@@ -65,4 +444,5 @@ networks:
 
 volumes:
   mysql_data:
+  reporting_sqlserver_data:
   angular_node_modules:

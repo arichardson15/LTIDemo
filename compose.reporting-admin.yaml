@@ -1,0 +1,4 @@
+services:
+  sqlserver:
+    ports:
+      - "127.0.0.1:${REPORTING_SQLSERVER_HOST_PORT:-14331}:1433"

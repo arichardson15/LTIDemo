@@ -3,5 +3,10 @@
     "target": "http://nginx",
     "changeOrigin": true,
     "secure": false
+  },
+  "/sanctum": {
+    "target": "http://nginx",
+    "changeOrigin": true,
+    "secure": false
   }
 }

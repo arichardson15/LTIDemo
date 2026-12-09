@@ -1,0 +1,102 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Application overview",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "stat": "Sum",
+        "metrics": [
+          ["LTIDemo/Application", "RequestCount", "Environment", "production", "Service", "api"],
+          ["LTIDemo/Application", "CollectorHeartbeat", "Environment", "production", "Service", "scheduler"]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "API latency and errors",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "metrics": [
+          ["LTIDemo/Application", "RequestDuration", "Environment", "production", "Service", "api", "RouteGroup", "api", "StatusClass", "2xx", {"stat": "p95", "label": "API p95"}],
+          [".", "RequestCount", ".", ".", ".", ".", ".", ".", ".", "5xx", {"stat": "Sum", "label": "API 5xx"}]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Grading pipeline",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "metrics": [
+          ["LTIDemo/Application", "Pending", "Environment", "production", "Service", "scheduler", "Outbox", "GradingOutbox", {"stat": "Maximum"}],
+          [".", "OldestAgeSeconds", ".", ".", ".", ".", ".", ".", {"stat": "Maximum"}],
+          ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "grading", {"stat": "Maximum"}],
+          ["AWS/SQS", "ApproximateAgeOfOldestMessage", "QueueName", "grading", {"stat": "Maximum"}]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Reporting and Redis",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "metrics": [
+          ["LTIDemo/Application", "Pending", "Environment", "production", "Service", "scheduler", "Outbox", "ReportingOutbox", {"stat": "Maximum"}],
+          ["AWS/ElastiCache", "CacheHits", "CacheClusterId", "REPLACE", "CacheNodeId", "0001-001", {"stat": "Sum"}],
+          [".", "CacheMisses", ".", ".", ".", ".", {"stat": "Sum"}],
+          ["AWS/RDS", "DatabaseConnections", "DBInstanceIdentifier", "REPLACE", {"stat": "Maximum"}]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 12,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "title": "Infrastructure",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "metrics": [
+          ["AWS/ECS", "CPUUtilization", "ClusterName", "REPLACE", "ServiceName", "REPLACE", {"stat": "Average"}],
+          [".", "MemoryUtilization", ".", ".", ".", ".", {"stat": "Average"}],
+          ["AWS/ApplicationELB", "HealthyHostCount", "LoadBalancer", "REPLACE", "TargetGroup", "REPLACE", {"stat": "Minimum"}],
+          ["AWS/Lambda", "Errors", "FunctionName", "ltidemo-assessment-completion", {"stat": "Sum"}],
+          [".", "Duration", ".", ".", {"stat": "p95"}]
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Replace REPLACE dimensions with deployed resource identifiers.",
+    "Do not average percentile values; each percentile widget uses the raw RequestDuration metric.",
+    "Application metrics and AWS native metrics are intentionally distinct sources."
+  ]
+}

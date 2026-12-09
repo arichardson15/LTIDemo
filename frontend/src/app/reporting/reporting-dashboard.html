@@ -1,0 +1,225 @@
+<main class="reporting-page">
+  <header class="page-header">
+    <a routerLink="/administrator" class="back-link">← Administrator dashboard</a>
+    <h1>Reporting</h1>
+    <p>Assessment attempts and grading projections from the reporting database.</p>
+  </header>
+
+  <form class="filters" (ngSubmit)="updateFilters()" aria-label="Reporting filters">
+    <label>
+      Assessment ID
+      <input
+        type="number"
+        min="1"
+        inputmode="numeric"
+        name="assessmentId"
+        [(ngModel)]="filters.assessmentId"
+        (ngModelChange)="updateFilters()"
+      />
+    </label>
+    <label>
+      Version ID
+      <input
+        type="number"
+        min="1"
+        inputmode="numeric"
+        name="versionId"
+        [(ngModel)]="filters.versionId"
+        (ngModelChange)="updateFilters()"
+      />
+    </label>
+    <label>
+      Start date (UTC)
+      <input
+        type="date"
+        name="dateFrom"
+        [(ngModel)]="filters.dateFrom"
+        (ngModelChange)="updateFilters()"
+      />
+    </label>
+    <label>
+      End date (UTC, inclusive)
+      <input
+        type="date"
+        name="dateTo"
+        [(ngModel)]="filters.dateTo"
+        (ngModelChange)="updateFilters()"
+      />
+    </label>
+  </form>
+
+  @if (filterError()) {
+    <p class="error" role="alert">{{ filterError() }}</p>
+  }
+  <p class="date-semantics">
+    Attempt metrics use started-at dates in UTC, with the selected end date inclusive.
+    Historical revisions use their graded-at date.
+  </p>
+
+  <section class="freshness-card" aria-labelledby="freshness-heading" aria-live="polite">
+    <div>
+      <p class="eyebrow">REPORTING DATA FRESHNESS</p>
+      <h2 id="freshness-heading">{{ freshness()?.state ?? 'loading' }}</h2>
+      <p>{{ freshnessLabel() }}</p>
+      @if (freshness()?.synchronization_lag_seconds === null) {
+        <p>Synchronization lag is not applicable when no unprocessed events remain.</p>
+      } @else if (freshness()?.synchronization_lag_seconds !== undefined) {
+        <p>Oldest unprocessed event: {{ freshness()?.synchronization_lag_seconds }} seconds.</p>
+      }
+    </div>
+    <div>
+      <p class="eyebrow">METRICS CACHE</p>
+      <p>{{ cacheLabel() }}</p>
+      <p>Cache age and reporting synchronization lag are separate indicators.</p>
+    </div>
+  </section>
+
+  @if (assessmentState() === 'loading') {
+    <p role="status">Loading assessment reporting…</p>
+  } @else if (assessmentState() === 'error') {
+    <p class="error" role="alert">
+      Reporting is unavailable. The reporting database may be offline; cached data is not
+      served without verifying its generation.
+    </p>
+  } @else if (assessmentState() === 'empty') {
+    <p class="empty-state">No assessment attempts match these filters.</p>
+  } @else {
+    <section class="table-section" aria-labelledby="assessment-results-heading">
+      <h2 id="assessment-results-heading">Assessment performance</h2>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Attempt metrics for each assessment version. Completion rate is successfully graded
+            attempts divided by submitted attempts; cancelled attempts are excluded.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Assessment / version</th>
+              <th scope="col">Started</th>
+              <th scope="col">Submitted</th>
+              <th scope="col">Cancelled</th>
+              <th scope="col">Awaiting review</th>
+              <th scope="col">Graded</th>
+              <th scope="col">Failed grading</th>
+              <th scope="col">Completion</th>
+              <th scope="col">Average score</th>
+              <th scope="col">Avg. turnaround</th>
+              <th scope="col">Proficiency counts</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of assessments(); track row.assessment_id + '-' + row.assessment_version_id) {
+              <tr>
+                <th scope="row">{{ attemptLabel(row) }}</th>
+                <td>{{ row.started_attempts }}</td>
+                <td>{{ row.submitted_attempts }}</td>
+                <td>{{ row.cancelled_attempts }}</td>
+                <td>{{ row.awaiting_manual_review }}</td>
+                <td>{{ row.successfully_graded_attempts }}</td>
+                <td>{{ row.failed_grading_attempts }}</td>
+                <td>{{ row.completion_rate_percent === null ? '—' : row.completion_rate_percent + '%' }}</td>
+                <td>{{ row.average_normalized_score_percent === null ? '—' : row.average_normalized_score_percent + '%' }}</td>
+                <td>{{ row.average_grading_turnaround_seconds === null ? '—' : row.average_grading_turnaround_seconds + 's' }}</td>
+                <td>
+                  <ul class="distribution-chart" [attr.aria-label]="'Proficiency distribution chart for ' + attemptLabel(row)">
+                    @for (entry of (row.proficiency_distribution | keyvalue); track entry.key) {
+                      <li>
+                        <span>{{ entry.key }}</span>
+                        <span class="bar-track" aria-hidden="true">
+                          <span class="bar" [style.width.%]="distributionWidth(entry.value, row.proficiency_distribution)"></span>
+                        </span>
+                        <span>{{ entry.value }}</span>
+                    } @empty {
+                      <li>No proficiency results</li>
+                    }
+                  </ul>
+                  <ul class="sr-only" [attr.aria-label]="'Proficiency counts for ' + attemptLabel(row)">
+                    @for (entry of (row.proficiency_distribution | keyvalue); track entry.key) {
+                      <li>{{ entry.key }}: {{ entry.value }}</li>
+                    } @empty {
+                      <li>No proficiency results</li>
+                    }
+                  </ul>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note">
+        Proficiency labels are illustrative CEFR bands from the grading configuration, not
+        validated proficiency measurements.
+      </p>
+      <nav class="pagination" aria-label="Assessment reporting pages">
+        <button type="button" (click)="assessmentPage(-1)" [disabled]="assessmentPagination()?.page === 1">
+          Previous
+        </button>
+        <span>Page {{ assessmentPagination()?.page }} of {{ assessmentPagination()?.last_page }}</span>
+        <button
+          type="button"
+          (click)="assessmentPage(1)"
+          [disabled]="assessmentPagination()?.page === assessmentPagination()?.last_page"
+        >
+          Next
+        </button>
+      </nav>
+    </section>
+  }
+
+  <section class="table-section" aria-labelledby="revision-heading">
+    <h2 id="revision-heading">Historical result revisions</h2>
+    @if (revisionState() === 'loading') {
+      <p role="status">Loading historical revisions…</p>
+    } @else if (revisionState() === 'error') {
+      <p class="error" role="alert">Historical revisions could not be loaded.</p>
+    } @else if (revisionState() === 'empty') {
+      <p class="empty-state">No historical result revisions match these filters.</p>
+    } @else {
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Each row is a preserved result revision. “Latest” identifies the effective revision
+            used by current score averages.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Submission</th>
+              <th scope="col">Revision</th>
+              <th scope="col">Score</th>
+              <th scope="col">Normalized</th>
+              <th scope="col">Proficiency</th>
+              <th scope="col">Graded at (UTC)</th>
+              <th scope="col">Effective</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (revision of revisions(); track revision.result_id) {
+              <tr>
+                <td>{{ revision.submission_id }}</td>
+                <td>{{ revision.revision }}</td>
+                <td>{{ revision.score }} / {{ revision.max_score }}</td>
+                <td>{{ revision.normalized_percent }}%</td>
+                <td>{{ proficiencyLabel(revision.proficiency_level) }}</td>
+                <td>{{ revision.graded_at }}</td>
+                <td>{{ revision.is_latest ? 'Latest' : 'Historical' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <nav class="pagination" aria-label="Historical revision pages">
+        <button type="button" (click)="revisionPage(-1)" [disabled]="revisionPagination()?.page === 1">
+          Previous
+        </button>
+        <span>Page {{ revisionPagination()?.page }} of {{ revisionPagination()?.last_page }}</span>
+        <button
+          type="button"
+          (click)="revisionPage(1)"
+          [disabled]="revisionPagination()?.page === revisionPagination()?.last_page"
+        >
+          Next
+        </button>
+      </nav>
+    }
+  </section>
+</main>

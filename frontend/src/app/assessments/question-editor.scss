@@ -1,0 +1,171 @@
+:host {
+  display: block;
+}
+
+.question-card {
+  min-width: 0;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid #dfe5ec;
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+legend {
+  width: 100%;
+  padding: 0 0 0.8rem;
+  color: #172437;
+  font-weight: 700;
+}
+
+.question-actions,
+.options-heading,
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.question-actions {
+  float: right;
+}
+
+.question-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  color: #35445a;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #cbd4df;
+  border-radius: 0.5rem;
+  color: #172437;
+  background: #fff;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.wide-field,
+.compact-fields {
+  grid-column: 1 / -1;
+}
+
+.compact-fields {
+  display: flex;
+  align-items: end;
+  gap: 1.25rem;
+}
+
+.compact-fields > label:first-child {
+  width: 10rem;
+}
+
+.required-toggle,
+.correct-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.required-toggle input,
+.correct-toggle input {
+  width: auto;
+}
+
+.options {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #edf0f4;
+}
+
+.options-heading {
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+h3,
+.options-heading p {
+  margin: 0;
+}
+
+h3 {
+  font-size: 0.95rem;
+}
+
+.options-heading p,
+.question-note {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.option-row {
+  margin-bottom: 0.65rem;
+}
+
+.option-row > input {
+  flex: 1;
+}
+
+.small-button,
+.secondary-button {
+  border: 1px solid #cbd4df;
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  color: #26364a;
+  background: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.small-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.danger {
+  color: #a33232;
+}
+
+.question-note {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .question-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .wide-field,
+  .compact-fields {
+    grid-column: auto;
+  }
+
+  .option-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .question-actions {
+    display: flex;
+    float: none;
+    margin-top: 0.75rem;
+  }
+}

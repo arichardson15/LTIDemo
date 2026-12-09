@@ -1,0 +1,21 @@
+:host { display: block; min-height: 100vh; color: #172437; }
+.student-page { max-width: 54rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem); }
+.back-link { color: #1d4ed8; font-weight: 650; text-decoration: none; }
+.instructions-card { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #e2e8f0; border-radius: .9rem; background: #fff; box-shadow: 0 1rem 2.5rem rgb(15 23 42 / 5%); }
+.eyebrow { color: #2563eb; font-size: .72rem; font-weight: 750; letter-spacing: .13em; }
+h1 { margin: .35rem 0 1rem; color: #172554; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.05em; }
+h2 { color: #172554; font-size: 1.1rem; }
+.description, .instructions { color: #475569; line-height: 1.7; white-space: pre-wrap; }
+.instructions-card section { margin-top: 2rem; }
+.assessment-facts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.assessment-facts span, .status { border-radius: 999px; padding: .35rem .7rem; background: #eff6ff; color: #1e40af; font-size: .82rem; }
+.attempt-history ul { padding-left: 1.2rem; color: #475569; line-height: 2.2; }
+.attempt-history a { margin-left: .5rem; color: #1d4ed8; font-weight: 650; }
+.status { background: #f1f5f9; color: #475569; text-transform: capitalize; }
+.status[data-status='in_progress'] { background: #dbeafe; color: #1d4ed8; }
+.status[data-status='submitted'] { background: #dcfce7; color: #166534; }
+.primary-button { margin-top: 1rem; border: 0; border-radius: .5rem; padding: .8rem 1rem; background: #1d4ed8; color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+.primary-button:disabled { cursor: wait; opacity: .6; }
+.muted, .state { color: #64748b; line-height: 1.6; }
+.notice { margin: 1rem 0; padding: .75rem 1rem; border-radius: .5rem; }
+.error { background: #fef2f2; color: #991b1b; }

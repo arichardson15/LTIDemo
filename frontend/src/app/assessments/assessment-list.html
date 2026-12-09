@@ -1,0 +1,91 @@
+<main class="admin-page">
+  <header class="page-header">
+    <div>
+      <a class="back-link" routerLink="/administrator">← Administrator dashboard</a>
+      <p class="eyebrow">ASSESSMENT ADMINISTRATION</p>
+      <h1>Assessments</h1>
+      <p class="page-description">Create, revise, publish, and archive language assessments.</p>
+    </div>
+    <a class="primary-button" routerLink="/administrator/assessments/new">Create assessment</a>
+  </header>
+
+  <section class="list-card" aria-labelledby="assessment-list-title">
+    <div class="list-toolbar">
+      <h2 id="assessment-list-title">Assessment library</h2>
+      <div class="filters">
+        <label>
+          <span class="visually-hidden">Search assessments</span>
+          <input
+            type="search"
+            [formControl]="search"
+            placeholder="Search title or slug"
+            aria-label="Search title or slug"
+          />
+        </label>
+        <label>
+          <span class="visually-hidden">Filter by status</span>
+          <select [value]="status()" (change)="setStatus($event)" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+            <option value="archived">Archived</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="notice error" role="alert">
+        <span>{{ error() }}</span>
+        <button type="button" class="text-button" (click)="load()">Retry</button>
+      </div>
+    } @else if (loading()) {
+      <p class="state-message" role="status">Loading assessments…</p>
+    } @else if (assessments().length === 0) {
+      <div class="empty-state">
+        <h3>No assessments found</h3>
+        <p>Try changing the search or status filter, or create a new assessment.</p>
+      </div>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Assessment</th>
+              <th scope="col">Status</th>
+              <th scope="col">Versions</th>
+              <th scope="col">Latest published</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (assessment of assessments(); track assessment.id) {
+              <tr>
+                <td>
+                  <strong>{{ displayTitle(assessment) }}</strong>
+                  <span class="slug">{{ assessment.slug }}</span>
+                </td>
+                <td><span class="status" [attr.data-status]="assessment.status">{{ assessment.status }}</span></td>
+                <td>{{ assessment.versions_count ?? 0 }}</td>
+                <td>{{ assessment.latest_published_version?.title ?? '—' }}</td>
+                <td>
+                  <a class="row-link" [routerLink]="['/administrator/assessments', assessment.id]">
+                    Manage
+                  </a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination" aria-label="Assessment pages">
+        <span>{{ total() }} assessments · Page {{ page() }} of {{ lastPage() }}</span>
+        <div>
+          <button type="button" [disabled]="page() <= 1" (click)="changePage(-1)">Previous</button>
+          <button type="button" [disabled]="page() >= lastPage()" (click)="changePage(1)">Next</button>
+        </div>
+      </div>
+    }
+  </section>
+</main>

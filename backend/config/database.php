@@ -3,6 +3,12 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+$reportingSqlServerOptions = [];
+if (extension_loaded('pdo_sqlsrv') && defined('PDO::SQLSRV_ATTR_QUERY_TIMEOUT')) {
+    $reportingSqlServerOptions[constant('PDO::SQLSRV_ATTR_QUERY_TIMEOUT')] =
+        (int) env('REPORTING_DB_QUERY_TIMEOUT', 5);
+}
+
 return [
 
     /*
@@ -114,6 +120,57 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
+        'reporting' => [
+            'driver' => 'sqlsrv',
+            'url' => null,
+            'host' => env('REPORTING_DB_HOST', 'sqlserver'),
+            'port' => env('REPORTING_DB_PORT', '1433'),
+            'database' => env('REPORTING_DB_DATABASE', 'ltidemo_reporting'),
+            'username' => env('REPORTING_DB_USERNAME', 'ltidemo_reporting_reader'),
+            'password' => env('REPORTING_DB_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'encrypt' => env('REPORTING_DB_ENCRYPT', 'yes'),
+            'trust_server_certificate' => env('REPORTING_DB_TRUST_SERVER_CERTIFICATE', 'true'),
+            'login_timeout' => (int) env('REPORTING_DB_LOGIN_TIMEOUT', 3),
+            'options' => $reportingSqlServerOptions,
+        ],
+
+        'reporting_writer' => [
+            'driver' => 'sqlsrv',
+            'url' => null,
+            'host' => env('REPORTING_DB_HOST', 'sqlserver'),
+            'port' => env('REPORTING_DB_PORT', '1433'),
+            'database' => env('REPORTING_DB_DATABASE', 'ltidemo_reporting'),
+            'username' => env('REPORTING_WRITER_DB_USERNAME', 'ltidemo_reporting_writer'),
+            'password' => env('REPORTING_WRITER_DB_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'encrypt' => env('REPORTING_DB_ENCRYPT', 'yes'),
+            'trust_server_certificate' => env('REPORTING_DB_TRUST_SERVER_CERTIFICATE', 'true'),
+            'login_timeout' => (int) env('REPORTING_DB_LOGIN_TIMEOUT', 3),
+            'options' => $reportingSqlServerOptions,
+        ],
+
+        'reporting_admin' => [
+            'driver' => 'sqlsrv',
+            'url' => null,
+            'host' => env('REPORTING_DB_HOST', 'sqlserver'),
+            'port' => env('REPORTING_DB_PORT', '1433'),
+            'database' => env('REPORTING_DB_DATABASE', 'ltidemo_reporting'),
+            'username' => env('REPORTING_ADMIN_DB_USERNAME', 'ltidemo_reporting_admin'),
+            'password' => env('REPORTING_ADMIN_DB_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'encrypt' => env('REPORTING_DB_ENCRYPT', 'yes'),
+            'trust_server_certificate' => env('REPORTING_DB_TRUST_SERVER_CERTIFICATE', 'true'),
+            'login_timeout' => (int) env('REPORTING_DB_LOGIN_TIMEOUT', 3),
+            'options' => $reportingSqlServerOptions,
+        ],
+
     ],
 
     /*
@@ -160,10 +217,19 @@ return [
             'password' => env('REDIS_PASSWORD'),
             'port' => env('REDIS_PORT', '6379'),
             'database' => env('REDIS_DB', '0'),
-            'max_retries' => env('REDIS_MAX_RETRIES', 3),
-            'backoff_algorithm' => env('REDIS_BACKOFF_ALGORITHM', 'decorrelated_jitter'),
-            'backoff_base' => env('REDIS_BACKOFF_BASE', 100),
-            'backoff_cap' => env('REDIS_BACKOFF_CAP', 1000),
+        ],
+
+        'reporting_cache' => [
+            'url' => null,
+            'host' => env('REPORTING_CACHE_REDIS_HOST', '127.0.0.1'),
+            'username' => env('REPORTING_CACHE_REDIS_USERNAME'),
+            'password' => env('REPORTING_CACHE_REDIS_PASSWORD'),
+            'port' => env('REPORTING_CACHE_REDIS_PORT', '6379'),
+            'database' => env('REPORTING_CACHE_REDIS_DB', '0'),
+            'timeout' => max(0.05, min(1.0, (float) env('REPORTING_CACHE_CONNECT_TIMEOUT_SECONDS', 0.25))),
+            'read_timeout' => max(0.05, min(1.0, (float) env('REPORTING_CACHE_READ_TIMEOUT_SECONDS', 0.25))),
+            'max_retries' => (int) env('REPORTING_CACHE_MAX_RETRIES', 0),
+            'persistent' => false,
         ],
 
         'cache' => [

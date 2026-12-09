@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gradeResponse>
+  <gradingRequestId>fixture-submission-version-operation</gradingRequestId>
+  <algorithmVersion>multiple-choice-v1</algorithmVersion>
+  <requiresManualReview>true</requiresManualReview>
+  <earnedPoints>1.25</earnedPoints>
+  <availablePoints>3.00</availablePoints>
+  <outcomes>
+    <outcome>
+      <questionId>2101</questionId>
+      <questionType>multiple_choice</questionType>
+      <status>automated</status>
+      <score>1.25</score>
+      <maxScore>1.25</maxScore>
+      <isCorrect>true</isCorrect>
+    </outcome>
+    <outcome>
+      <questionId>2102</questionId>
+      <questionType>free_text</questionType>
+      <status>pending_review</status>
+      <score xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+      <maxScore>1.75</maxScore>
+      <isCorrect xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+    </outcome>
+  </outcomes>
+</gradeResponse>

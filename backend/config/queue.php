@@ -64,6 +64,22 @@ return [
             'after_commit' => false,
         ],
 
+        'grading_sqs' => [
+            'driver' => 'sqs',
+            'key' => env('GRADING_SQS_ACCESS_KEY'),
+            'secret' => env('GRADING_SQS_SECRET_KEY'),
+            'prefix' => env('GRADING_SQS_URL_PREFIX', 'https://sqs.us-east-1.amazonaws.com/your-account-id'),
+            'queue' => env('GRADING_SQS_QUEUE', 'grading'),
+            'region' => env('GRADING_SQS_REGION', env('AWS_DEFAULT_REGION', 'us-east-1')),
+            'endpoint' => env('GRADING_SQS_ENDPOINT') ?: null,
+            'http' => [
+                'timeout' => (int) env('GRADING_SQS_HTTP_TIMEOUT_SECONDS', 25),
+                'connect_timeout' => (int) env('GRADING_SQS_CONNECT_TIMEOUT_SECONDS', 2),
+            ],
+            'retries' => (int) env('GRADING_SQS_SDK_RETRIES', 0),
+            'after_commit' => false,
+        ],
+
         'redis' => [
             'driver' => 'redis',
             'connection' => env('REDIS_QUEUE_CONNECTION', 'default'),

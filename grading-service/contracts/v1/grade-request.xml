@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gradeRequest>
+  <gradingRequestId>fixture-submission-version-operation</gradingRequestId>
+  <algorithmVersion>multiple-choice-v1</algorithmVersion>
+  <questions>
+    <question>
+      <questionId>2101</questionId>
+      <type>multiple_choice</type>
+      <maxPoints>1.25</maxPoints>
+      <correctOptionId>7</correctOptionId>
+      <selectedOptionId>7</selectedOptionId>
+    </question>
+    <question>
+      <questionId>2102</questionId>
+      <type>free_text</type>
+      <maxPoints>1.75</maxPoints>
+    </question>
+  </questions>
+</gradeRequest>

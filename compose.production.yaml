@@ -1,0 +1,237 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile.production
+    image: ltidemo-php:production-local
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      APP_URL: http://localhost:18081
+      APP_RUNTIME_CONFIG_CACHE: "true"
+      LOG_CHANNEL: stderr
+      LOG_STACK: stderr
+      LOG_LEVEL: info
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: ltidemo_production_validation
+      DB_USERNAME: ltidemo_validation
+      DB_PASSWORD: ${PROD_VALIDATION_DB_PASSWORD:?Set PROD_VALIDATION_DB_PASSWORD}
+      SESSION_DRIVER: database
+      SESSION_SECURE_COOKIE: "false"
+      SESSION_SAME_SITE: lax
+      SANCTUM_STATEFUL_DOMAINS: localhost:18081,127.0.0.1:18081
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      DB_QUEUE_RETRY_AFTER: "90"
+      GRADING_PROVIDER: http
+      GRADING_SERVICE_URL: http://grading-service:8080
+      GRADING_SERVICE_BEARER_TOKEN: ${PROD_VALIDATION_GRADING_TOKEN:?Set PROD_VALIDATION_GRADING_TOKEN}
+      GRADING_TRANSPORT: database
+      GRADING_FAULT_INJECTION_ENABLED: "false"
+      REPORTING_FAULT_INJECTION_ENABLED: "false"
+      REPORTING_CACHE_ENABLED: "false"
+      REPORTING_DB_TRUST_SERVER_CERTIFICATE: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      grading-service:
+        condition: service_healthy
+    init: true
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "php-fpm", "-t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - production
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/angular/Dockerfile.production
+    image: ltidemo-nginx:production-local
+    volumes:
+      - ./docker/nginx/production-local.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:${PROD_VALIDATION_HTTP_PORT:-18081}:80"
+    depends_on:
+      php:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/up"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    networks:
+      - production
+
+  grading-service:
+    build:
+      context: ./grading-service
+      dockerfile: Dockerfile.production
+    image: ltidemo-grading-service:production-local
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ServiceAuthentication__RequireAuthentication: "true"
+      ServiceAuthentication__BearerToken: ${PROD_VALIDATION_GRADING_TOKEN:?Set PROD_VALIDATION_GRADING_TOKEN}
+    expose:
+      - "8080"
+    init: true
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/health/ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+    networks:
+      - production
+
+  queue-worker:
+    image: ltidemo-php:production-local
+    command:
+      - php
+      - artisan
+      - queue:work
+      - database
+      - --queue=grading
+      - --sleep=2
+      - --tries=15
+      - --timeout=45
+      - --max-time=3600
+      - --no-interaction
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      APP_RUNTIME_CONFIG_CACHE: "true"
+      LOG_CHANNEL: stderr
+      LOG_STACK: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: ltidemo_production_validation
+      DB_USERNAME: ltidemo_validation
+      DB_PASSWORD: ${PROD_VALIDATION_DB_PASSWORD:?Set PROD_VALIDATION_DB_PASSWORD}
+      QUEUE_CONNECTION: database
+      GRADING_TRANSPORT: database
+      GRADING_PROVIDER: http
+      GRADING_SERVICE_URL: http://grading-service:8080
+      GRADING_SERVICE_BEARER_TOKEN: ${PROD_VALIDATION_GRADING_TOKEN:?Set PROD_VALIDATION_GRADING_TOKEN}
+      GRADING_FAULT_INJECTION_ENABLED: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      grading-service:
+        condition: service_healthy
+    init: true
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "php", "/var/www/html/bin/check-long-running-process.php", "queue:work"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - production
+
+  scheduler:
+    image: ltidemo-php:production-local
+    command: ["php", "artisan", "schedule:work", "--no-interaction"]
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      APP_RUNTIME_CONFIG_CACHE: "true"
+      LOG_CHANNEL: stderr
+      LOG_STACK: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: ltidemo_production_validation
+      DB_USERNAME: ltidemo_validation
+      DB_PASSWORD: ${PROD_VALIDATION_DB_PASSWORD:?Set PROD_VALIDATION_DB_PASSWORD}
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      GRADING_TRANSPORT: database
+      GRADING_PROVIDER: http
+      GRADING_SERVICE_URL: http://grading-service:8080
+      GRADING_SERVICE_BEARER_TOKEN: ${PROD_VALIDATION_GRADING_TOKEN:?Set PROD_VALIDATION_GRADING_TOKEN}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    init: true
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "php", "/var/www/html/bin/check-long-running-process.php", "schedule:work"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - production
+
+  migration:
+    image: ltidemo-php:production-local
+    profiles: ["migration"]
+    command: ["php", "artisan", "migrate", "--force", "--no-interaction"]
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      APP_RUNTIME_CONFIG_CACHE: "true"
+      LOG_CHANNEL: stderr
+      LOG_STACK: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: ltidemo_production_validation
+      DB_USERNAME: ltidemo_validation
+      DB_PASSWORD: ${PROD_VALIDATION_DB_PASSWORD:?Set PROD_VALIDATION_DB_PASSWORD}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - production
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ltidemo_production_validation
+      MYSQL_USER: ltidemo_validation
+      MYSQL_PASSWORD: ${PROD_VALIDATION_DB_PASSWORD:?Set PROD_VALIDATION_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${PROD_VALIDATION_DB_ROOT_PASSWORD:?Set PROD_VALIDATION_DB_ROOT_PASSWORD}
+    volumes:
+      - production_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks:
+      - production
+
+  redis:
+    image: redis:8.12.0-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - production
+
+networks:
+  production:
+    driver: bridge
+
+volumes:
+  production_mysql_data:

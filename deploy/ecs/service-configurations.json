@@ -1,0 +1,79 @@
+{
+  "note": "Illustrative ECS service settings. Replace placeholders and validate quotas, subnet IDs, target groups, and capacity before deployment.",
+  "services": [
+    {
+      "name": "ltidemo-web",
+      "taskDefinition": "ltidemo-web",
+      "desiredCount": 2,
+      "launchType": "FARGATE",
+      "platformVersion": "LATEST",
+      "deploymentConfiguration": {
+        "minimumHealthyPercent": 100,
+        "maximumPercent": 200,
+        "deploymentCircuitBreaker": {"enable": true, "rollback": true}
+      },
+      "loadBalancers": [{"targetGroupArn": "REPLACE_WITH_ALB_TARGET_GROUP_ARN", "containerName": "nginx", "containerPort": 80}],
+      "networkConfiguration": {
+        "awsvpcConfiguration": {
+          "subnets": ["REPLACE_WITH_PRIVATE_SUBNET_A", "REPLACE_WITH_PRIVATE_SUBNET_B"],
+          "securityGroups": ["REPLACE_WITH_WEB_TASK_SECURITY_GROUP"],
+          "assignPublicIp": "DISABLED"
+        }
+      }
+    },
+    {
+      "name": "ltidemo-database-grading-worker",
+      "taskDefinition": "ltidemo-database-grading-worker",
+      "desiredCount": 2,
+      "launchType": "FARGATE",
+      "deploymentConfiguration": {
+        "minimumHealthyPercent": 100,
+        "maximumPercent": 200,
+        "deploymentCircuitBreaker": {"enable": true, "rollback": true}
+      },
+      "networkConfiguration": {
+        "awsvpcConfiguration": {
+          "subnets": ["REPLACE_WITH_PRIVATE_SUBNET_A", "REPLACE_WITH_PRIVATE_SUBNET_B"],
+          "securityGroups": ["REPLACE_WITH_WORKER_SECURITY_GROUP"],
+          "assignPublicIp": "DISABLED"
+        }
+      }
+    },
+    {
+      "name": "ltidemo-sqs-grading-worker",
+      "taskDefinition": "ltidemo-sqs-grading-worker",
+      "desiredCount": 0,
+      "launchType": "FARGATE",
+      "deploymentConfiguration": {
+        "minimumHealthyPercent": 100,
+        "maximumPercent": 200,
+        "deploymentCircuitBreaker": {"enable": true, "rollback": true}
+      },
+      "networkConfiguration": {
+        "awsvpcConfiguration": {
+          "subnets": ["REPLACE_WITH_PRIVATE_SUBNET_A", "REPLACE_WITH_PRIVATE_SUBNET_B"],
+          "securityGroups": ["REPLACE_WITH_WORKER_SECURITY_GROUP"],
+          "assignPublicIp": "DISABLED"
+        }
+      }
+    },
+    {
+      "name": "ltidemo-reporting-worker",
+      "taskDefinition": "ltidemo-reporting-worker",
+      "desiredCount": 2,
+      "launchType": "FARGATE",
+      "deploymentConfiguration": {
+        "minimumHealthyPercent": 100,
+        "maximumPercent": 200,
+        "deploymentCircuitBreaker": {"enable": true, "rollback": true}
+      },
+      "networkConfiguration": {
+        "awsvpcConfiguration": {
+          "subnets": ["REPLACE_WITH_PRIVATE_SUBNET_A", "REPLACE_WITH_PRIVATE_SUBNET_B"],
+          "securityGroups": ["REPLACE_WITH_WORKER_SECURITY_GROUP"],
+          "assignPublicIp": "DISABLED"
+        }
+      }
+    }
+  ]
+}

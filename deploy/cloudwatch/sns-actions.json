@@ -1,0 +1,20 @@
+{
+  "topics": [
+    {
+      "name": "ltidemo-production-critical",
+      "kmsMasterKeyId": "alias/REPLACE_WITH_SNS_KMS_KEY",
+      "subscriptions": "Production-approved paging endpoints only; confirmation required."
+    },
+    {
+      "name": "ltidemo-production-warning",
+      "kmsMasterKeyId": "alias/REPLACE_WITH_SNS_KMS_KEY",
+      "subscriptions": "Production-approved operations notification endpoints; confirmation required."
+    }
+  ],
+  "policyGuidance": [
+    "Allow only CloudWatch alarm service principals to publish alarm actions.",
+    "Restrict subscribers and topic administration to the monitoring account/team.",
+    "Use KMS permissions for SNS encryption and do not place credentials in alarm definitions.",
+    "These examples do not create topics, subscriptions, confirmations, or notifications."
+  ]
+}

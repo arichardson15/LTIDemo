@@ -1,0 +1,43 @@
+:host { display: block; min-height: 100vh; color: #172437; }
+.attempt-page { max-width: 62rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem; }
+.back-link { color: #1d4ed8; font-weight: 650; text-decoration: none; }
+.attempt-heading, .question-heading, .review-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.attempt-heading { margin: 2rem 0 1.25rem; }
+.eyebrow { margin: 0 0 .45rem; color: #2563eb; font-size: .7rem; font-weight: 750; letter-spacing: .12em; }
+h1 { margin: 0; color: #172554; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.05em; }
+h2 { color: #172554; line-height: 1.4; }
+.description, .instructions { color: #64748b; line-height: 1.6; }
+.status, .required { flex: 0 0 auto; border-radius: 999px; padding: .3rem .65rem; background: #dbeafe; color: #1d4ed8; font-size: .8rem; text-transform: capitalize; }
+.required { background: #fff7ed; color: #9a3412; font-weight: 700; text-transform: none; }
+.instructions, .unsaved-warning, .notice { margin: 1rem 0; padding: .9rem 1rem; border-radius: .55rem; background: #f8fafc; color: #475569; line-height: 1.55; }
+.unsaved-warning { border-left: 3px solid #f59e0b; background: #fffbeb; color: #854d0e; font-size: .88rem; }
+.question-nav, .question-list, .review-list { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.question-nav button { width: 2.4rem; height: 2.4rem; border: 1px solid #cbd5e1; border-radius: 50%; background: #fff; color: #334155; cursor: pointer; }
+.question-nav button[aria-current='location'] { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; font-weight: 750; }
+.question-card, .review-summary { width: 100%; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #e2e8f0; border-radius: .75rem; background: #fff; scroll-margin-top: 1rem; }
+fieldset { display: grid; gap: .6rem; padding: 0; border: 0; }
+.option { display: flex; gap: .7rem; padding: .8rem; border: 1px solid #e2e8f0; border-radius: .5rem; color: #334155; cursor: pointer; line-height: 1.5; }
+.option.selected { border-color: #60a5fa; background: #eff6ff; }
+textarea { box-sizing: border-box; width: 100%; resize: vertical; border: 1px solid #cbd5e1; border-radius: .5rem; padding: .8rem; color: #172437; font: inherit; line-height: 1.5; }
+textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.save-state, .action-row, .footer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .75rem; }
+.save-state { min-height: 2rem; color: #64748b; font-size: .82rem; }
+.saved { color: #15803d; }
+.error-text, .error { color: #991b1b; }
+.text-button { padding: .25rem 0; border: 0; background: transparent; color: #1d4ed8; cursor: pointer; font: inherit; font-weight: 650; text-decoration: underline; }
+.conflict-box { margin-top: .75rem; padding: 1rem; border: 1px solid #fca5a5; border-radius: .55rem; background: #fff7f7; }
+.conflict-box h3 { margin: 0 0 .7rem; color: #991b1b; font-size: 1rem; }
+.conflict-values { display: flex; flex-wrap: wrap; gap: 1rem; color: #475569; overflow-wrap: anywhere; }
+.secondary-button, .primary-button { display: inline-block; border: 1px solid #cbd5e1; border-radius: .45rem; padding: .65rem .85rem; background: #fff; color: #334155; cursor: pointer; font: inherit; font-weight: 650; text-decoration: none; }
+.primary-button { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+.footer-actions { position: sticky; bottom: .75rem; justify-content: flex-end; padding: .75rem; border: 1px solid #e2e8f0; border-radius: .65rem; background: #fff; box-shadow: 0 .5rem 1.5rem rgb(15 23 42 / 10%); }
+.footer-actions .notice { flex: 1 1 100%; margin: 0; }
+.cancel-button { margin-right: auto; color: #b91c1c; }
+.review-list { display: grid; }
+.review-item { padding: .8rem 0; border-bottom: 1px solid #e2e8f0; }
+.notice.error { background: #fef2f2; color: #991b1b; }
+.notice.success { background: #f0fdf4; color: #166534; }
+.state { color: #64748b; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+@media (max-width: 38rem) { .attempt-heading { align-items: flex-start; flex-direction: column; } .footer-actions { align-items: stretch; } .footer-actions button { flex: 1 1 100%; } .cancel-button { margin-right: 0; } }

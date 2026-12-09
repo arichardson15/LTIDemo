@@ -18,6 +18,71 @@
   gap: 1rem;
 }
 
+.management-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  border: 1px solid #dfe5ec;
+  border-radius: 0.8rem;
+  background: #fff;
+}
+
+.management-card h2 {
+  margin: 0 0 0.4rem;
+  color: #172437;
+  font-size: 1.1rem;
+}
+
+.management-card p:last-child {
+  margin: 0;
+  color: #637187;
+}
+
+.management-card a {
+  flex: 0 0 auto;
+  border-radius: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  color: #fff;
+  background: #205d97;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+@media (max-width: 600px) {
+  .management-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.account-controls {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+}
+
+.logout-button {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  color: #334155;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.55rem 0.8rem;
+}
+
+.logout-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.logout-error {
+  color: #b91c1c;
+}
+
 .brand {
   color: #172554;
   font-size: 1.4rem;
@@ -127,6 +192,11 @@ h2 {
 @media (max-width: 36rem) {
   .dashboard-header,
   .dashboard-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-controls {
     align-items: flex-start;
     flex-direction: column;
   }

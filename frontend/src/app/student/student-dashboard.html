@@ -1,0 +1,130 @@
+<main class="student-page">
+  <header class="student-header">
+    <a class="brand" routerLink="/student" aria-label="LTIDemo student dashboard">LTI<span>Demo</span></a>
+    <div class="account">
+      <span>{{ currentUser()?.name }}</span>
+      <button type="button" [disabled]="signingOut()" (click)="signOut()">
+        {{ signingOut() ? 'Signing out…' : 'Sign out' }}
+      </button>
+    </div>
+  </header>
+
+  @if (signOutError()) {
+    <p class="notice error" role="alert">{{ signOutError() }}</p>
+  }
+
+  <section class="page-intro">
+    <p class="eyebrow">STUDENT WORKSPACE</p>
+    <h1>Language assessments</h1>
+    <p>Browse available assessments, continue an attempt, or review your submission history.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="available-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ASSESSMENT LIBRARY</p>
+        <h2 id="available-title">Available assessments</h2>
+      </div>
+      <span>{{ assessmentTotal() }} available</span>
+    </div>
+    <div class="filters">
+      <label>
+        <span>Search assessments</span>
+        <input type="search" [formControl]="search" placeholder="Search title or description" />
+      </label>
+      <label>
+        <span>Language code</span>
+        <input type="text" [formControl]="languageCode" placeholder="e.g. en" maxlength="12" />
+      </label>
+    </div>
+
+    @if (assessmentError()) {
+      <div class="notice error" role="alert">
+        <span>{{ assessmentError() }}</span>
+        <button type="button" (click)="loadAssessments()">Retry</button>
+      </div>
+    } @else if (assessmentLoading()) {
+      <p class="state" role="status">Loading available assessments…</p>
+    } @else if (assessments().length === 0) {
+      <div class="empty">
+        <h3>No assessments found</h3>
+        <p>Try another search or language code. Published assessments will appear here.</p>
+      </div>
+    } @else {
+      <div class="assessment-grid">
+        @for (assessment of assessments(); track assessment.id) {
+          <article class="assessment-card">
+            <div class="card-meta">
+              <span class="language">{{ assessment.language_code }}</span>
+              <span>{{ assessment.questions_count }} questions</span>
+            </div>
+            <h3>{{ assessment.title }}</h3>
+            <p>{{ assessment.description || 'No description provided.' }}</p>
+            <a [routerLink]="['/student/assessments', assessment.id]">View instructions <span aria-hidden="true">→</span></a>
+          </article>
+        }
+      </div>
+      <div class="pagination" aria-label="Available assessment pages">
+        <span>Page {{ assessmentPage() }} of {{ assessmentLastPage() }}</span>
+        <div>
+          <button type="button" [disabled]="assessmentPage() <= 1" (click)="changeAssessmentPage(-1)">Previous</button>
+          <button type="button" [disabled]="assessmentPage() >= assessmentLastPage()" (click)="changeAssessmentPage(1)">Next</button>
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="panel" aria-labelledby="history-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR ACTIVITY</p>
+        <h2 id="history-title">Submission history</h2>
+      </div>
+      <span>{{ submissionTotal() }} attempts</span>
+    </div>
+
+    @if (submissionError()) {
+      <div class="notice error" role="alert">
+        <span>{{ submissionError() }}</span>
+        <button type="button" (click)="loadSubmissions()">Retry</button>
+      </div>
+    } @else if (submissionLoading()) {
+      <p class="state" role="status">Loading your history…</p>
+    } @else if (submissions().length === 0) {
+      <div class="empty"><h3>No attempts yet</h3><p>Your started and submitted assessments will appear here.</p></div>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Assessment</th><th scope="col">Version</th><th scope="col">Attempt</th><th scope="col">Status</th><th scope="col">Started</th><th scope="col"><span class="visually-hidden">Open</span></th></tr>
+          </thead>
+          <tbody>
+            @for (submission of submissions(); track submission.id) {
+              <tr>
+                <td>{{ submission.assessment_title }}</td>
+                <td>v{{ submission.version_number }}</td>
+                <td>{{ submission.attempt_number }}</td>
+                <td><span class="status" [attr.data-status]="submission.status">{{ submission.status.replace('_', ' ') }}</span></td>
+                <td>{{ submission.started_at | date: 'medium' }}</td>
+                <td>
+                  <a [routerLink]="submission.status === 'in_progress'
+                    ? ['/student/submissions', submission.id]
+                    : ['/student/submissions', submission.id, 'complete']">
+                    {{ submission.status === 'in_progress' ? 'Resume' : 'View' }}
+                  </a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" aria-label="Submission history pages">
+        <span>Page {{ submissionPage() }} of {{ submissionLastPage() }}</span>
+        <div>
+          <button type="button" [disabled]="submissionPage() <= 1" (click)="changeSubmissionPage(-1)">Previous</button>
+          <button type="button" [disabled]="submissionPage() >= submissionLastPage()" (click)="changeSubmissionPage(1)">Next</button>
+        </div>
+      </div>
+    }
+  </section>
+</main>

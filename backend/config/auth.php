@@ -20,6 +20,8 @@ return [
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
+    'demo_account_password' => env('DEMO_ACCOUNT_PASSWORD'),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Guards

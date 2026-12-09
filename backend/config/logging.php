@@ -1,5 +1,7 @@
 <?php
 
+use App\Logging\StructuredJsonFormatter;
+use App\Logging\StructuredLogProcessor;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
@@ -109,8 +111,8 @@ return [
             'handler_with' => [
                 'stream' => 'php://stderr',
             ],
-            'formatter' => env('LOG_STDERR_FORMATTER'),
-            'processors' => [PsrLogMessageProcessor::class],
+            'formatter' => env('LOG_STDERR_FORMATTER', StructuredJsonFormatter::class),
+            'processors' => [PsrLogMessageProcessor::class, StructuredLogProcessor::class],
         ],
 
         'syslog' => [

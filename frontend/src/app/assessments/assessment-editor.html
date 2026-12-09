@@ -1,0 +1,243 @@
+<main class="admin-page">
+  <header class="page-header">
+    <div>
+      @if (assessmentId(); as id) {
+        <a class="back-link" [routerLink]="['/administrator/assessments', id]">← Version history</a>
+      } @else {
+        <a class="back-link" routerLink="/administrator/assessments">← Assessment library</a>
+      }
+      <p class="eyebrow">ASSESSMENT EDITOR</p>
+      <h1>
+        @if (isCreateMode()) {
+          Create assessment
+        } @else {
+          {{ version()?.title ?? 'Assessment version' }}
+        }
+      </h1>
+      @if (version(); as currentVersion) {
+        <p class="version-label">
+          Version {{ currentVersion.version_number }} ·
+          <span class="status" [attr.data-status]="currentVersion.status">{{ currentVersion.status }}</span>
+          · Lock {{ currentVersion.lock_version }}
+        </p>
+      }
+    </div>
+    @if (version()?.status === 'published' && assessment()?.status === 'published') {
+      @if (assessment()?.active_draft_version; as existingDraft) {
+        <a class="primary-button" [routerLink]="[
+          '/administrator/assessments',
+          assessmentId(),
+          'versions',
+          existingDraft.id
+        ]">Continue active draft</a>
+      } @else {
+        <button
+          type="button"
+          class="primary-button"
+          [disabled]="saving()"
+          (click)="createDraftFromPublished()"
+        >
+          Create new draft
+        </button>
+      }
+    }
+  </header>
+
+  @if (loading()) {
+    <p class="state-message" role="status">Loading assessment version…</p>
+  } @else {
+    @if (version()?.status === 'published') {
+      <div class="notice published" role="status">
+        This version is published and read-only. Create a new draft to make changes.
+      </div>
+    } @else if (version()?.status === 'discarded') {
+      <div class="notice discarded" role="status">
+        This draft was discarded and is retained for version history. It cannot be edited.
+      </div>
+    }
+
+    @if (conflict()) {
+      <div class="notice conflict" role="alert">
+        <div>
+          <strong>Draft conflict</strong>
+          <p>{{ error() }}</p>
+          <p>Your current form values have not been changed.</p>
+        </div>
+        <button type="button" class="secondary-button" [disabled]="loading()" (click)="beginReload()">
+          Reload latest content
+        </button>
+      </div>
+    } @else if (error()) {
+      <div class="notice error" role="alert">
+        <div>
+          <strong>Unable to continue</strong>
+          <p>{{ error() }}</p>
+          @if (validationErrors().length > 0) {
+            <ul>
+              @for (message of validationErrors(); track $index) {
+                <li>{{ message }}</li>
+              }
+            </ul>
+          }
+        </div>
+        @if (assessmentId() !== null) {
+          <button type="button" class="text-button" (click)="returnToHistory()">Back to history</button>
+        }
+      </div>
+    }
+
+    <form class="editor-card" [formGroup]="form" (ngSubmit)="saveDraft()">
+      <section class="metadata-section" aria-labelledby="metadata-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="metadata-title">Assessment details</h2>
+            <p>Assessment identity and instructions for learners.</p>
+          </div>
+        </div>
+
+        <div class="metadata-grid">
+          <label class="wide-field">
+            Title
+            <input formControlName="title" type="text" maxlength="255" />
+            @if (form.controls.title.touched && form.controls.title.invalid) {
+              <span class="field-error">Enter a title up to 255 characters.</span>
+            }
+          </label>
+          <label>
+            Language code
+            <input formControlName="language_code" type="text" maxlength="63" placeholder="en or es-MX" />
+          </label>
+          <label class="wide-field">
+            Description
+            <textarea formControlName="description" rows="2" maxlength="5000"></textarea>
+          </label>
+          <label class="wide-field">
+            Student instructions
+            <textarea formControlName="instructions" rows="3" maxlength="5000"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="questions-section" aria-labelledby="questions-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="questions-title">Questions</h2>
+            <p>
+              Drafts may be incomplete. Publishing requires at least one valid question and a
+              positive total score.
+            </p>
+          </div>
+          @if (!isReadOnly()) {
+            <button type="button" class="secondary-button" (click)="addQuestion()">
+              Add question
+            </button>
+          }
+        </div>
+
+        @if (questions.length === 0) {
+          <div class="empty-questions">
+            <p>No questions yet.</p>
+            @if (!isReadOnly()) {
+              <button type="button" class="text-button" (click)="addQuestion()">Add the first question</button>
+            }
+          </div>
+        } @else {
+          <div class="question-list">
+            @for (question of questions.controls; track question; let index = $index) {
+              <app-question-editor
+                [question]="question"
+                [index]="index"
+                [readOnly]="isReadOnly()"
+                (remove)="removeQuestion($event)"
+                (move)="moveQuestion($event)"
+              />
+            }
+          </div>
+        }
+      </section>
+
+      <footer class="editor-footer">
+        <button type="button" class="secondary-button" (click)="returnToHistory()">
+          {{ isCreateMode() ? 'Cancel' : 'Back to history' }}
+        </button>
+        @if (!isReadOnly()) {
+          <div class="footer-actions">
+            @if (version()?.status === 'draft') {
+              <button
+                type="button"
+                class="danger-outline-button"
+                [disabled]="discarding() || saving()"
+                (click)="beginDiscard()"
+              >
+                Discard draft
+              </button>
+            }
+            <button type="submit" class="primary-button" [disabled]="saving() || loading()">
+              {{ saving() ? 'Saving…' : isCreateMode() ? 'Create draft' : 'Save draft' }}
+            </button>
+            @if (version()?.status === 'draft') {
+              <button
+                type="button"
+                class="publish-button"
+                [disabled]="publishing() || saving() || form.dirty"
+                (click)="beginPublish()"
+              >
+                {{ publishing() ? 'Publishing…' : 'Publish version' }}
+              </button>
+            }
+          </div>
+        }
+      </footer>
+    </form>
+  }
+
+  @if (confirmation(); as action) {
+    <div class="dialog-backdrop">
+      <section
+        class="confirm-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        [attr.aria-labelledby]="'confirm-title'"
+        [attr.aria-describedby]="'confirm-description'"
+      >
+        @if (action === 'publish') {
+          <h2 id="confirm-title">Publish this version?</h2>
+          <p id="confirm-description">
+            Published content is immutable. A future change must be made in a new draft version.
+          </p>
+        } @else if (action === 'discard') {
+          <h2 id="confirm-title">Discard this draft?</h2>
+          <p id="confirm-description">
+            The draft content will be retained in version history but cannot be edited. The published
+            assessment remains available.
+          </p>
+        } @else {
+          <h2 id="confirm-title">Reload the latest draft?</h2>
+          <p id="confirm-description">
+            This will replace your current unsaved form values with the latest saved version.
+            Cancel to keep editing the values currently on screen.
+          </p>
+        }
+        <div class="dialog-actions">
+          <button type="button" class="secondary-button" (click)="cancelConfirmation()">Cancel</button>
+          <button
+            type="button"
+            [class.danger-button]="action === 'discard'"
+            [class.publish-button]="action === 'publish'"
+            [class.primary-button]="action === 'reload'"
+            [disabled]="saving() || publishing() || discarding()"
+            (click)="confirmAction()"
+          >
+            @if (action === 'publish') {
+              Publish version
+            } @else if (action === 'discard') {
+              Discard draft
+            } @else {
+              Reload latest version
+            }
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+</main>

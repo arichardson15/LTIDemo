@@ -1,0 +1,46 @@
+{
+  "family": "ltidemo-migration",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::123456789012:role/ltidemo-ecs-execution",
+  "taskRoleArn": "arn:aws:iam::123456789012:role/ltidemo-migration-task",
+  "containerDefinitions": [
+    {
+      "name": "migration",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/ltidemo-php@sha256:REPLACE_WITH_DIGEST",
+      "essential": true,
+      "stopTimeout": 120,
+      "readonlyRootFilesystem": false,
+      "command": ["php", "artisan", "migrate", "--force", "--no-interaction"],
+      "environment": [
+        {"name": "APP_ENV", "value": "production"},
+        {"name": "APP_DEBUG", "value": "false"},
+        {"name": "APP_RUNTIME_CONFIG_CACHE", "value": "true"},
+        {"name": "OBSERVABILITY_SERVICE", "value": "migration"},
+        {"name": "APP_VERSION", "value": "REPLACE_WITH_IMAGE_VERSION"},
+        {"name": "LOG_CHANNEL", "value": "stderr"},
+        {"name": "LOG_STACK", "value": "stderr"},
+        {"name": "DB_CONNECTION", "value": "mysql"}
+      ],
+      "secrets": [
+        {"name": "APP_KEY", "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ltidemo/app-key"},
+        {"name": "DB_HOST", "valueFrom": "arn:aws:ssm:us-east-1:123456789012:parameter/ltidemo/mysql-host"},
+        {"name": "DB_DATABASE", "valueFrom": "arn:aws:ssm:us-east-1:123456789012:parameter/ltidemo/mysql-database"},
+        {"name": "DB_USERNAME", "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ltidemo/mysql-migration"},
+        {"name": "DB_PASSWORD", "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ltidemo/mysql-migration"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ltidemo/production/api",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "migration",
+          "mode": "non-blocking",
+          "max-buffer-size": "4m"
+        }
+      }
+    }
+  ]
+}

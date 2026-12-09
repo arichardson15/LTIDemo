@@ -1,0 +1,2820 @@
+<?xml version="1.0" encoding="utf-8"?>
+<coverage line-rate="0.6735" branch-rate="0.49119999999999997" version="1.9" timestamp="1796360355" lines-covered="392" lines-valid="582" branches-covered="168" branches-valid="342">
+  <sources>
+    <source>/src/grading-service/src/LTIDemo.Grading.Api/</source>
+  </sources>
+  <packages>
+    <package name="LTIDemo.Grading.Api" line-rate="0.6735" branch-rate="0.49119999999999997" complexity="402">
+      <classes>
+        <class name="Program" filename="Program.cs" line-rate="0.9193000000000001" branch-rate="0.5" complexity="10">
+          <methods>
+            <method name="&lt;Main&gt;$" signature="(System.String[])" line-rate="0.9193000000000001" branch-rate="0.5" complexity="10">
+              <lines>
+                <line number="6" hits="1" branch="False" />
+                <line number="8" hits="1" branch="False" />
+                <line number="9" hits="1" branch="False" />
+                <line number="10" hits="1" branch="False" />
+                <line number="11" hits="1" branch="False" />
+                <line number="12" hits="1" branch="False" />
+                <line number="13" hits="1" branch="False" />
+                <line number="14" hits="2" branch="False" />
+                <line number="15" hits="1" branch="False" />
+                <line number="16" hits="1" branch="False" />
+                <line number="17" hits="0" branch="False" />
+                <line number="18" hits="1" branch="False" />
+                <line number="20" hits="1" branch="False" />
+                <line number="21" hits="1" branch="False" />
+                <line number="22" hits="1" branch="False" />
+                <line number="23" hits="1" branch="False" />
+                <line number="24" hits="1" branch="False" />
+                <line number="25" hits="1" branch="False" />
+                <line number="26" hits="1" branch="False" />
+                <line number="27" hits="1" branch="False" />
+                <line number="28" hits="1" branch="False" />
+                <line number="29" hits="1" branch="False" />
+                <line number="30" hits="1" branch="False" />
+                <line number="31" hits="1" branch="False" />
+                <line number="32" hits="2" branch="False" />
+                <line number="33" hits="1" branch="False" />
+                <line number="34" hits="1" branch="False" />
+                <line number="35" hits="1" branch="False" />
+                <line number="36" hits="2" branch="False" />
+                <line number="37" hits="1" branch="False" />
+                <line number="38" hits="1" branch="False" />
+                <line number="39" hits="4" branch="False" />
+                <line number="40" hits="4" branch="False" />
+                <line number="41" hits="4" branch="False" />
+                <line number="42" hits="4" branch="False" />
+                <line number="43" hits="4" branch="False" />
+                <line number="44" hits="4" branch="False" />
+                <line number="45" hits="4" branch="False" />
+                <line number="46" hits="4" branch="False" />
+                <line number="47" hits="2" branch="False" />
+                <line number="48" hits="1" branch="False" />
+                <line number="50" hits="1" branch="False" />
+                <line number="51" hits="1" branch="False" />
+                <line number="52" hits="1" branch="True" condition-coverage="33.33% (2/6)">
+                  <conditions>
+                    <condition number="385" type="jump" coverage="50%" />
+                    <condition number="388" type="jump" coverage="0%" />
+                    <condition number="396" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="54" hits="0" branch="False" />
+                <line number="55" hits="0" branch="False" />
+                <line number="58" hits="1" branch="True" condition-coverage="75% (3/4)">
+                  <conditions>
+                    <condition number="410" type="jump" coverage="100%" />
+                    <condition number="418" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="60" hits="0" branch="False" />
+                <line number="61" hits="0" branch="False" />
+                <line number="64" hits="1" branch="False" />
+                <line number="65" hits="1" branch="False" />
+                <line number="66" hits="1" branch="False" />
+                <line number="67" hits="1" branch="False" />
+                <line number="68" hits="1" branch="False" />
+                <line number="69" hits="1" branch="False" />
+                <line number="70" hits="2" branch="False" />
+                <line number="71" hits="2" branch="False" />
+                <line number="72" hits="2" branch="False" />
+                <line number="73" hits="2" branch="False" />
+                <line number="74" hits="2" branch="False" />
+                <line number="75" hits="1" branch="False" />
+                <line number="76" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="6" hits="1" branch="False" />
+            <line number="8" hits="1" branch="False" />
+            <line number="9" hits="1" branch="False" />
+            <line number="10" hits="1" branch="False" />
+            <line number="11" hits="1" branch="False" />
+            <line number="12" hits="1" branch="False" />
+            <line number="13" hits="1" branch="False" />
+            <line number="14" hits="2" branch="False" />
+            <line number="15" hits="1" branch="False" />
+            <line number="16" hits="1" branch="False" />
+            <line number="17" hits="0" branch="False" />
+            <line number="18" hits="1" branch="False" />
+            <line number="20" hits="1" branch="False" />
+            <line number="21" hits="1" branch="False" />
+            <line number="22" hits="1" branch="False" />
+            <line number="23" hits="1" branch="False" />
+            <line number="24" hits="1" branch="False" />
+            <line number="25" hits="1" branch="False" />
+            <line number="26" hits="1" branch="False" />
+            <line number="27" hits="1" branch="False" />
+            <line number="28" hits="1" branch="False" />
+            <line number="29" hits="1" branch="False" />
+            <line number="30" hits="1" branch="False" />
+            <line number="31" hits="1" branch="False" />
+            <line number="32" hits="2" branch="False" />
+            <line number="33" hits="1" branch="False" />
+            <line number="34" hits="1" branch="False" />
+            <line number="35" hits="1" branch="False" />
+            <line number="36" hits="2" branch="False" />
+            <line number="37" hits="1" branch="False" />
+            <line number="38" hits="1" branch="False" />
+            <line number="39" hits="4" branch="False" />
+            <line number="40" hits="4" branch="False" />
+            <line number="41" hits="4" branch="False" />
+            <line number="42" hits="4" branch="False" />
+            <line number="43" hits="4" branch="False" />
+            <line number="44" hits="4" branch="False" />
+            <line number="45" hits="4" branch="False" />
+            <line number="46" hits="4" branch="False" />
+            <line number="47" hits="2" branch="False" />
+            <line number="48" hits="1" branch="False" />
+            <line number="50" hits="1" branch="False" />
+            <line number="51" hits="1" branch="False" />
+            <line number="52" hits="1" branch="True" condition-coverage="33.33% (2/6)">
+              <conditions>
+                <condition number="385" type="jump" coverage="50%" />
+                <condition number="388" type="jump" coverage="0%" />
+                <condition number="396" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="54" hits="0" branch="False" />
+            <line number="55" hits="0" branch="False" />
+            <line number="58" hits="1" branch="True" condition-coverage="75% (3/4)">
+              <conditions>
+                <condition number="410" type="jump" coverage="100%" />
+                <condition number="418" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="60" hits="0" branch="False" />
+            <line number="61" hits="0" branch="False" />
+            <line number="64" hits="1" branch="False" />
+            <line number="65" hits="1" branch="False" />
+            <line number="66" hits="1" branch="False" />
+            <line number="67" hits="1" branch="False" />
+            <line number="68" hits="1" branch="False" />
+            <line number="69" hits="1" branch="False" />
+            <line number="70" hits="2" branch="False" />
+            <line number="71" hits="2" branch="False" />
+            <line number="72" hits="2" branch="False" />
+            <line number="73" hits="2" branch="False" />
+            <line number="74" hits="2" branch="False" />
+            <line number="75" hits="1" branch="False" />
+            <line number="76" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__XmlComment" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="0" branch-rate="1" complexity="10">
+          <methods>
+            <method name="get_Summary" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="47" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Description" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="48" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Remarks" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="49" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Returns" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="50" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Value" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="51" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Deprecated" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="52" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Examples" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="53" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Parameters" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="54" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Responses" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="55" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name=".ctor" signature="(System.String,System.String,System.String,System.String,System.String,System.Boolean,System.Collections.Generic.List`1&lt;System.String&gt;,System.Collections.Generic.List`1&lt;Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__XmlParameterComment&gt;,System.Collections.Generic.List`1&lt;Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__XmlResponseComment&gt;)" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="46" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="47" hits="0" branch="False" />
+            <line number="48" hits="0" branch="False" />
+            <line number="49" hits="0" branch="False" />
+            <line number="50" hits="0" branch="False" />
+            <line number="51" hits="0" branch="False" />
+            <line number="52" hits="0" branch="False" />
+            <line number="53" hits="0" branch="False" />
+            <line number="54" hits="0" branch="False" />
+            <line number="55" hits="0" branch="False" />
+            <line number="46" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__XmlParameterComment" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="0" branch-rate="1" complexity="1">
+          <methods>
+            <method name="get_Name" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="58" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="58" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__XmlResponseComment" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="0" branch-rate="1" complexity="1">
+          <methods>
+            <method name="get_Code" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="61" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="61" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__XmlCommentCache" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="1" branch-rate="1" complexity="3">
+          <methods>
+            <method name="get_Cache" signature="()" line-rate="1" branch-rate="1" complexity="2">
+              <lines>
+                <line number="67" hits="237" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="6" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+              </lines>
+            </method>
+            <method name="GenerateCacheEntries" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="71" hits="1" branch="False" />
+                <line number="75" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="67" hits="237" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="6" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="71" hits="1" branch="False" />
+            <line number="75" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__DocumentationCommentIdHelper" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="0.6593000000000001" branch-rate="0.5882000000000001" complexity="68">
+          <methods>
+            <method name="CreateDocumentationId" signature="(System.Type)" line-rate="0.6666" branch-rate="0.5" complexity="2">
+              <lines>
+                <line number="88" hits="128" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="7" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="90" hits="0" branch="False" />
+                <line number="93" hits="128" branch="False" />
+              </lines>
+            </method>
+            <method name="CreateDocumentationId" signature="(System.Reflection.PropertyInfo)" line-rate="0.5882000000000001" branch-rate="0.4" complexity="10">
+              <lines>
+                <line number="102" hits="106" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="7" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="104" hits="0" branch="False" />
+                <line number="107" hits="106" branch="False" />
+                <line number="108" hits="106" branch="False" />
+                <line number="110" hits="106" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="50" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="112" hits="106" branch="False" />
+                <line number="115" hits="106" branch="False" />
+                <line number="116" hits="106" branch="False" />
+                <line number="119" hits="106" branch="False" />
+                <line number="120" hits="106" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="103" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="122" hits="0" branch="False" />
+                <line number="123" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="161" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="125" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="120" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="127" hits="0" branch="False" />
+                <line number="130" hits="0" branch="False" />
+                <line number="132" hits="0" branch="False" />
+                <line number="135" hits="106" branch="False" />
+              </lines>
+            </method>
+            <method name="CreateDocumentationId" signature="(System.Type,System.String)" line-rate="0" branch-rate="0" complexity="4">
+              <lines>
+                <line number="144" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="7" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="146" hits="0" branch="False" />
+                <line number="148" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="26" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="150" hits="0" branch="False" />
+                <line number="153" hits="0" branch="False" />
+                <line number="154" hits="0" branch="False" />
+                <line number="155" hits="0" branch="False" />
+                <line number="156" hits="0" branch="False" />
+                <line number="157" hits="0" branch="False" />
+                <line number="159" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="CreateDocumentationId" signature="(System.Reflection.MethodInfo)" line-rate="0.8" branch-rate="0.6666" complexity="18">
+              <lines>
+                <line number="170" hits="3" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="7" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="172" hits="0" branch="False" />
+                <line number="175" hits="3" branch="False" />
+                <line number="176" hits="3" branch="False" />
+                <line number="179" hits="3" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="50" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="181" hits="3" branch="False" />
+                <line number="184" hits="3" branch="False" />
+                <line number="187" hits="3" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="87" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="189" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="96" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="193" hits="3" branch="False" />
+                <line number="194" hits="3" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="137" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="196" hits="0" branch="False" />
+                <line number="197" hits="0" branch="False" />
+                <line number="202" hits="3" branch="False" />
+                <line number="203" hits="3" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="190" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="205" hits="1" branch="False" />
+                <line number="206" hits="4" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="248" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="208" hits="1" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="207" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="210" hits="0" branch="False" />
+                <line number="214" hits="1" branch="False" />
+                <line number="216" hits="1" branch="False" />
+                <line number="220" hits="3" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="280" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="222" hits="3" branch="False" />
+                <line number="224" hits="3" branch="False" />
+                <line number="227" hits="3" branch="False" />
+              </lines>
+            </method>
+            <method name="GetTypeDocId" signature="(System.Type,System.Boolean,System.Boolean)" line-rate="0.7666" branch-rate="0.6785" complexity="28">
+              <lines>
+                <line number="240" hits="242" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="6" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="243" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="20" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="245" hits="0" branch="False" />
+                <line number="247" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="59" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="249" hits="0" branch="False" />
+                <line number="253" hits="0" branch="False" />
+                <line number="257" hits="242" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="99" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="259" hits="27" branch="False" />
+                <line number="260" hits="27" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="118" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="262" hits="27" branch="False" />
+                <line number="265" hits="1100" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="201" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="267" hits="550" branch="False" />
+                <line number="268" hits="550" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="159" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="270" hits="0" branch="False" />
+                <line number="272" hits="550" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="176" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="278" hits="523" branch="False" />
+                <line number="282" hits="27" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="204" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="284" hits="26" branch="False" />
+                <line number="285" hits="26" branch="False" />
+                <line number="286" hits="26" branch="False" />
+                <line number="289" hits="27" branch="True" condition-coverage="100% (4/4)">
+                  <conditions>
+                    <condition number="250" type="jump" coverage="100%" />
+                    <condition number="258" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="291" hits="1" branch="False" />
+                <line number="292" hits="1" branch="False" />
+                <line number="294" hits="4" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="327" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="296" hits="1" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="285" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="298" hits="0" branch="False" />
+                <line number="301" hits="1" branch="False" />
+                <line number="304" hits="1" branch="False" />
+                <line number="307" hits="27" branch="False" />
+                <line number="311" hits="215" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="352" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+              </lines>
+            </method>
+            <method name="NormalizeDocId" signature="(System.String)" line-rate="0.8332999999999999" branch-rate="0.6666" complexity="6">
+              <lines>
+                <line number="323" hits="237" branch="False" />
+                <line number="324" hits="237" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="11" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="327" hits="234" branch="False" />
+                <line number="332" hits="3" branch="True" condition-coverage="50% (2/4)">
+                  <conditions>
+                    <condition number="26" type="jump" coverage="50%" />
+                    <condition number="39" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="334" hits="0" branch="False" />
+                <line number="338" hits="3" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="88" hits="128" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="7" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="90" hits="0" branch="False" />
+            <line number="93" hits="128" branch="False" />
+            <line number="102" hits="106" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="7" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="104" hits="0" branch="False" />
+            <line number="107" hits="106" branch="False" />
+            <line number="108" hits="106" branch="False" />
+            <line number="110" hits="106" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="50" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="112" hits="106" branch="False" />
+            <line number="115" hits="106" branch="False" />
+            <line number="116" hits="106" branch="False" />
+            <line number="119" hits="106" branch="False" />
+            <line number="120" hits="106" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="103" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="122" hits="0" branch="False" />
+            <line number="123" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="161" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="125" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="120" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="127" hits="0" branch="False" />
+            <line number="130" hits="0" branch="False" />
+            <line number="132" hits="0" branch="False" />
+            <line number="135" hits="106" branch="False" />
+            <line number="144" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="7" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="146" hits="0" branch="False" />
+            <line number="148" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="26" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="150" hits="0" branch="False" />
+            <line number="153" hits="0" branch="False" />
+            <line number="154" hits="0" branch="False" />
+            <line number="155" hits="0" branch="False" />
+            <line number="156" hits="0" branch="False" />
+            <line number="157" hits="0" branch="False" />
+            <line number="159" hits="0" branch="False" />
+            <line number="170" hits="3" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="7" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="172" hits="0" branch="False" />
+            <line number="175" hits="3" branch="False" />
+            <line number="176" hits="3" branch="False" />
+            <line number="179" hits="3" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="50" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="181" hits="3" branch="False" />
+            <line number="184" hits="3" branch="False" />
+            <line number="187" hits="3" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="87" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="189" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="96" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="193" hits="3" branch="False" />
+            <line number="194" hits="3" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="137" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="196" hits="0" branch="False" />
+            <line number="197" hits="0" branch="False" />
+            <line number="202" hits="3" branch="False" />
+            <line number="203" hits="3" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="190" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="205" hits="1" branch="False" />
+            <line number="206" hits="4" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="248" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="208" hits="1" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="207" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="210" hits="0" branch="False" />
+            <line number="214" hits="1" branch="False" />
+            <line number="216" hits="1" branch="False" />
+            <line number="220" hits="3" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="280" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="222" hits="3" branch="False" />
+            <line number="224" hits="3" branch="False" />
+            <line number="227" hits="3" branch="False" />
+            <line number="240" hits="242" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="6" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="243" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="20" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="245" hits="0" branch="False" />
+            <line number="247" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="59" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="249" hits="0" branch="False" />
+            <line number="253" hits="0" branch="False" />
+            <line number="257" hits="242" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="99" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="259" hits="27" branch="False" />
+            <line number="260" hits="27" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="118" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="262" hits="27" branch="False" />
+            <line number="265" hits="1100" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="201" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="267" hits="550" branch="False" />
+            <line number="268" hits="550" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="159" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="270" hits="0" branch="False" />
+            <line number="272" hits="550" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="176" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="278" hits="523" branch="False" />
+            <line number="282" hits="27" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="204" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="284" hits="26" branch="False" />
+            <line number="285" hits="26" branch="False" />
+            <line number="286" hits="26" branch="False" />
+            <line number="289" hits="27" branch="True" condition-coverage="100% (4/4)">
+              <conditions>
+                <condition number="250" type="jump" coverage="100%" />
+                <condition number="258" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="291" hits="1" branch="False" />
+            <line number="292" hits="1" branch="False" />
+            <line number="294" hits="4" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="327" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="296" hits="1" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="285" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="298" hits="0" branch="False" />
+            <line number="301" hits="1" branch="False" />
+            <line number="304" hits="1" branch="False" />
+            <line number="307" hits="27" branch="False" />
+            <line number="311" hits="215" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="352" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="323" hits="237" branch="False" />
+            <line number="324" hits="237" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="11" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="327" hits="234" branch="False" />
+            <line number="332" hits="3" branch="True" condition-coverage="50% (2/4)">
+              <conditions>
+                <condition number="26" type="jump" coverage="50%" />
+                <condition number="39" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="334" hits="0" branch="False" />
+            <line number="338" hits="3" branch="False" />
+          </lines>
+        </class>
+        <class name="Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__XmlCommentOperationTransformer" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="0.16210000000000002" branch-rate="0.21" complexity="100">
+          <methods>
+            <method name="TransformAsync" signature="(Microsoft.OpenApi.OpenApiOperation,Microsoft.AspNetCore.OpenApi.OpenApiOperationTransformerContext,System.Threading.CancellationToken)" line-rate="0.1791" branch-rate="0.2234" complexity="94">
+              <lines>
+                <line number="347" hits="3" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="18" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="348" hits="3" branch="False" />
+                <line number="349" hits="3" branch="False" />
+                <line number="351" hits="3" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="56" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="353" hits="0" branch="False" />
+                <line number="355" hits="3" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="87" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="357" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="100" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="359" hits="0" branch="False" />
+                <line number="361" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="119" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="363" hits="0" branch="False" />
+                <line number="365" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="139" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="367" hits="0" branch="False" />
+                <line number="369" hits="0" branch="True" condition-coverage="0% (0/4)">
+                  <conditions>
+                    <condition number="159" type="jump" coverage="0%" />
+                    <condition number="172" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="371" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="508" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="373" hits="0" branch="False" />
+                <line number="374" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="249" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="375" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="277" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="377" hits="0" branch="False" />
+                <line number="378" hits="0" branch="False" />
+                <line number="379" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="323" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="381" hits="0" branch="False" />
+                <line number="383" hits="0" branch="False" />
+                <line number="387" hits="0" branch="False" />
+                <line number="388" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="373" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="390" hits="0" branch="False" />
+                <line number="391" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="410" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="393" hits="0" branch="True" condition-coverage="0% (0/4)">
+                  <conditions>
+                    <condition number="414" type="jump" coverage="0%" />
+                    <condition number="427" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="394" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="442" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="398" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="485" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="400" hits="0" branch="False" />
+                <line number="408" hits="0" branch="True" condition-coverage="0% (0/6)">
+                  <conditions>
+                    <condition number="539" type="jump" coverage="0%" />
+                    <condition number="551" type="jump" coverage="0%" />
+                    <condition number="561" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="410" hits="0" branch="False" />
+                <line number="411" hits="0" branch="False" />
+                <line number="414" hits="0" branch="True" condition-coverage="50% (4/8)">
+                  <conditions>
+                    <condition number="600" type="jump" coverage="50%" />
+                    <condition number="613" type="jump" coverage="50%" />
+                    <condition number="628" type="jump" coverage="50%" />
+                    <condition number="638" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="416" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="737" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="418" hits="0" branch="False" />
+                <line number="419" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="704" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="421" hits="0" branch="False" />
+                <line number="426" hits="8" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="1238" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="428" hits="1" branch="False" />
+                <line number="429" hits="1" branch="True" condition-coverage="62.5% (5/8)">
+                  <conditions>
+                    <condition number="815" type="jump" coverage="100%" />
+                    <condition number="833" type="jump" coverage="50%" />
+                    <condition number="854" type="jump" coverage="50%" />
+                    <condition number="875" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="430" hits="1" branch="False" />
+                <line number="431" hits="1" branch="False" />
+                <line number="432" hits="1" branch="False" />
+                <line number="434" hits="0" branch="False" />
+                <line number="435" hits="0" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="910" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="437" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="922" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="438" hits="0" branch="False" />
+                <line number="439" hits="0" branch="True" condition-coverage="0% (0/4)">
+                  <conditions>
+                    <condition number="964" type="jump" coverage="0%" />
+                    <condition number="978" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="441" hits="0" branch="False" />
+                <line number="443" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="1010" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="445" hits="0" branch="False" />
+                <line number="447" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="1023" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="449" hits="0" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="1034" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="451" hits="0" branch="False" />
+                <line number="452" hits="0" branch="True" condition-coverage="25% (1/4)">
+                  <conditions>
+                    <condition number="1060" type="jump" coverage="0%" />
+                    <condition number="1075" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="454" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="1092" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="455" hits="0" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="1107" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="459" hits="0" branch="False" />
+                <line number="460" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="1154" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="462" hits="0" branch="False" />
+                <line number="468" hits="0" branch="False" />
+                <line number="469" hits="0" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="1181" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="471" hits="0" branch="False" />
+                <line number="472" hits="0" branch="True" condition-coverage="25% (1/4)">
+                  <conditions>
+                    <condition number="1200" type="jump" coverage="0%" />
+                    <condition number="1215" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="474" hits="0" branch="False" />
+                <line number="481" hits="3" branch="False" />
+              </lines>
+            </method>
+            <method name="UnwrapOpenApiParameter" signature="(Microsoft.OpenApi.IOpenApiParameter)" line-rate="0" branch-rate="0" complexity="6">
+              <lines>
+                <line number="486" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="8" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="488" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="23" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="490" hits="0" branch="False" />
+                <line number="494" hits="0" branch="False" />
+                <line number="497" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="46" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="499" hits="0" branch="False" />
+                <line number="503" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="347" hits="3" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="18" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="348" hits="3" branch="False" />
+            <line number="349" hits="3" branch="False" />
+            <line number="351" hits="3" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="56" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="353" hits="0" branch="False" />
+            <line number="355" hits="3" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="87" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="357" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="100" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="359" hits="0" branch="False" />
+            <line number="361" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="119" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="363" hits="0" branch="False" />
+            <line number="365" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="139" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="367" hits="0" branch="False" />
+            <line number="369" hits="0" branch="True" condition-coverage="0% (0/4)">
+              <conditions>
+                <condition number="159" type="jump" coverage="0%" />
+                <condition number="172" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="371" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="508" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="373" hits="0" branch="False" />
+            <line number="374" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="249" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="375" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="277" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="377" hits="0" branch="False" />
+            <line number="378" hits="0" branch="False" />
+            <line number="379" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="323" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="381" hits="0" branch="False" />
+            <line number="383" hits="0" branch="False" />
+            <line number="387" hits="0" branch="False" />
+            <line number="388" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="373" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="390" hits="0" branch="False" />
+            <line number="391" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="410" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="393" hits="0" branch="True" condition-coverage="0% (0/4)">
+              <conditions>
+                <condition number="414" type="jump" coverage="0%" />
+                <condition number="427" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="394" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="442" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="398" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="485" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="400" hits="0" branch="False" />
+            <line number="408" hits="0" branch="True" condition-coverage="0% (0/6)">
+              <conditions>
+                <condition number="539" type="jump" coverage="0%" />
+                <condition number="551" type="jump" coverage="0%" />
+                <condition number="561" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="410" hits="0" branch="False" />
+            <line number="411" hits="0" branch="False" />
+            <line number="414" hits="0" branch="True" condition-coverage="50% (4/8)">
+              <conditions>
+                <condition number="600" type="jump" coverage="50%" />
+                <condition number="613" type="jump" coverage="50%" />
+                <condition number="628" type="jump" coverage="50%" />
+                <condition number="638" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="416" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="737" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="418" hits="0" branch="False" />
+            <line number="419" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="704" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="421" hits="0" branch="False" />
+            <line number="426" hits="8" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="1238" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="428" hits="1" branch="False" />
+            <line number="429" hits="1" branch="True" condition-coverage="62.5% (5/8)">
+              <conditions>
+                <condition number="815" type="jump" coverage="100%" />
+                <condition number="833" type="jump" coverage="50%" />
+                <condition number="854" type="jump" coverage="50%" />
+                <condition number="875" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="430" hits="1" branch="False" />
+            <line number="431" hits="1" branch="False" />
+            <line number="432" hits="1" branch="False" />
+            <line number="434" hits="0" branch="False" />
+            <line number="435" hits="0" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="910" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="437" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="922" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="438" hits="0" branch="False" />
+            <line number="439" hits="0" branch="True" condition-coverage="0% (0/4)">
+              <conditions>
+                <condition number="964" type="jump" coverage="0%" />
+                <condition number="978" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="441" hits="0" branch="False" />
+            <line number="443" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="1010" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="445" hits="0" branch="False" />
+            <line number="447" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="1023" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="449" hits="0" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="1034" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="451" hits="0" branch="False" />
+            <line number="452" hits="0" branch="True" condition-coverage="25% (1/4)">
+              <conditions>
+                <condition number="1060" type="jump" coverage="0%" />
+                <condition number="1075" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="454" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="1092" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="455" hits="0" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="1107" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="459" hits="0" branch="False" />
+            <line number="460" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="1154" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="462" hits="0" branch="False" />
+            <line number="468" hits="0" branch="False" />
+            <line number="469" hits="0" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="1181" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="471" hits="0" branch="False" />
+            <line number="472" hits="0" branch="True" condition-coverage="25% (1/4)">
+              <conditions>
+                <condition number="1200" type="jump" coverage="0%" />
+                <condition number="1215" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="474" hits="0" branch="False" />
+            <line number="481" hits="3" branch="False" />
+            <line number="486" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="8" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="488" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="23" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="490" hits="0" branch="False" />
+            <line number="494" hits="0" branch="False" />
+            <line number="497" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="46" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="499" hits="0" branch="False" />
+            <line number="503" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__XmlCommentSchemaTransformer" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="0.1818" branch-rate="0.2647" complexity="34">
+          <methods>
+            <method name="TransformAsync" signature="(Microsoft.OpenApi.OpenApiSchema,Microsoft.AspNetCore.OpenApi.OpenApiSchemaTransformerContext,System.Threading.CancellationToken)" line-rate="0.1818" branch-rate="0.2647" complexity="34">
+              <lines>
+                <line number="514" hits="128" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="33" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="516" hits="0" branch="False" />
+                <line number="517" hits="0" branch="True" condition-coverage="25% (1/4)">
+                  <conditions>
+                    <condition number="54" type="jump" coverage="0%" />
+                    <condition number="67" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="519" hits="0" branch="False" />
+                <line number="523" hits="128" branch="True" condition-coverage="100% (4/4)">
+                  <conditions>
+                    <condition number="123" type="jump" coverage="100%" />
+                    <condition number="142" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="526" hits="106" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="170" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="528" hits="0" branch="False" />
+                <line number="529" hits="0" branch="True" condition-coverage="0% (0/4)">
+                  <conditions>
+                    <condition number="191" type="jump" coverage="0%" />
+                    <condition number="205" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="531" hits="0" branch="False" />
+                <line number="533" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="237" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="535" hits="0" branch="False" />
+                <line number="537" hits="0" branch="True" condition-coverage="0% (0/6)">
+                  <conditions>
+                    <condition number="254" type="jump" coverage="0%" />
+                    <condition number="274" type="jump" coverage="0%" />
+                    <condition number="288" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="538" hits="0" branch="False" />
+                <line number="539" hits="0" branch="False" />
+                <line number="542" hits="0" branch="False" />
+                <line number="543" hits="0" branch="True" condition-coverage="25% (1/4)">
+                  <conditions>
+                    <condition number="306" type="jump" coverage="0%" />
+                    <condition number="321" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="545" hits="0" branch="False" />
+                <line number="551" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="377" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="553" hits="0" branch="False" />
+                <line number="555" hits="0" branch="True" condition-coverage="25% (1/4)">
+                  <conditions>
+                    <condition number="405" type="jump" coverage="0%" />
+                    <condition number="420" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="557" hits="0" branch="False" />
+                <line number="562" hits="128" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="514" hits="128" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="33" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="516" hits="0" branch="False" />
+            <line number="517" hits="0" branch="True" condition-coverage="25% (1/4)">
+              <conditions>
+                <condition number="54" type="jump" coverage="0%" />
+                <condition number="67" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="519" hits="0" branch="False" />
+            <line number="523" hits="128" branch="True" condition-coverage="100% (4/4)">
+              <conditions>
+                <condition number="123" type="jump" coverage="100%" />
+                <condition number="142" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="526" hits="106" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="170" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="528" hits="0" branch="False" />
+            <line number="529" hits="0" branch="True" condition-coverage="0% (0/4)">
+              <conditions>
+                <condition number="191" type="jump" coverage="0%" />
+                <condition number="205" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="531" hits="0" branch="False" />
+            <line number="533" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="237" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="535" hits="0" branch="False" />
+            <line number="537" hits="0" branch="True" condition-coverage="0% (0/6)">
+              <conditions>
+                <condition number="254" type="jump" coverage="0%" />
+                <condition number="274" type="jump" coverage="0%" />
+                <condition number="288" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="538" hits="0" branch="False" />
+            <line number="539" hits="0" branch="False" />
+            <line number="542" hits="0" branch="False" />
+            <line number="543" hits="0" branch="True" condition-coverage="25% (1/4)">
+              <conditions>
+                <condition number="306" type="jump" coverage="0%" />
+                <condition number="321" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="545" hits="0" branch="False" />
+            <line number="551" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="377" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="553" hits="0" branch="False" />
+            <line number="555" hits="0" branch="True" condition-coverage="25% (1/4)">
+              <conditions>
+                <condition number="405" type="jump" coverage="0%" />
+                <condition number="420" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="557" hits="0" branch="False" />
+            <line number="562" hits="128" branch="False" />
+          </lines>
+        </class>
+        <class name="Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__JsonNodeExtensions" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="0" branch-rate="0" complexity="2">
+          <methods>
+            <method name="Parse" signature="(System.String)" line-rate="0" branch-rate="0" complexity="2">
+              <lines>
+                <line number="571" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="1" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="573" hits="0" branch="False" />
+                <line number="578" hits="0" branch="False" />
+                <line number="580" hits="0" branch="False" />
+                <line number="585" hits="0" branch="False" />
+                <line number="587" hits="0" branch="False" />
+                <line number="589" hits="0" branch="False" />
+                <line number="592" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="571" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="1" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="573" hits="0" branch="False" />
+            <line number="578" hits="0" branch="False" />
+            <line number="580" hits="0" branch="False" />
+            <line number="585" hits="0" branch="False" />
+            <line number="587" hits="0" branch="False" />
+            <line number="589" hits="0" branch="False" />
+            <line number="592" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="Microsoft.AspNetCore.OpenApi.Generated.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__GeneratedServiceCollectionExtensions" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name="AddOpenApi" signature="(Microsoft.Extensions.DependencyInjection.IServiceCollection)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="601" hits="1" branch="False" />
+                <line number="602" hits="1" branch="False" />
+                <line number="603" hits="1" branch="False" />
+                <line number="604" hits="1" branch="False" />
+                <line number="605" hits="2" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="601" hits="1" branch="False" />
+            <line number="602" hits="1" branch="False" />
+            <line number="603" hits="1" branch="False" />
+            <line number="604" hits="1" branch="False" />
+            <line number="605" hits="2" branch="False" />
+          </lines>
+        </class>
+        <class name="System.Runtime.CompilerServices.&lt;OpenApiXmlCommentSupport_generated&gt;FF8A53981EE39AA595FAE3059AAAD8E938E87C93C75E5A413C27B76DDDA97E301__InterceptsLocationAttribute" filename="obj/Release/net10.0/Microsoft.AspNetCore.OpenApi.SourceGenerators/Microsoft.AspNetCore.OpenApi.SourceGenerators.XmlCommentGenerator/OpenApiXmlCommentSupport.generated.cs" line-rate="0" branch-rate="1" complexity="1">
+          <methods>
+            <method name=".ctor" signature="(System.Int32,System.String)" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="20" hits="0" branch="False" />
+                <line number="22" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="20" hits="0" branch="False" />
+            <line number="22" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="System.Text.RegularExpressions.Generated.&lt;RegexGenerator_g&gt;F09FD599B39E62025B211D34D691E777C722E20BC3144B21F1A882FC19213A26D__CorrelationIdPattern_0" filename="obj/Release/net10.0/System.Text.RegularExpressions.Generator/System.Text.RegularExpressions.Generator.RegexGenerator/RegexGenerator.g.cs" line-rate="1" branch-rate="1" complexity="2">
+          <methods>
+            <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="46" hits="1" branch="False" />
+                <line number="48" hits="1" branch="False" />
+                <line number="49" hits="1" branch="False" />
+                <line number="50" hits="1" branch="False" />
+                <line number="51" hits="1" branch="False" />
+                <line number="52" hits="1" branch="False" />
+                <line number="53" hits="1" branch="False" />
+                <line number="54" hits="1" branch="False" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="43" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="46" hits="1" branch="False" />
+            <line number="48" hits="1" branch="False" />
+            <line number="49" hits="1" branch="False" />
+            <line number="50" hits="1" branch="False" />
+            <line number="51" hits="1" branch="False" />
+            <line number="52" hits="1" branch="False" />
+            <line number="53" hits="1" branch="False" />
+            <line number="54" hits="1" branch="False" />
+            <line number="43" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="System.Text.RegularExpressions.Generated.&lt;RegexGenerator_g&gt;F09FD599B39E62025B211D34D691E777C722E20BC3144B21F1A882FC19213A26D__CorrelationIdPattern_0/RunnerFactory" filename="obj/Release/net10.0/System.Text.RegularExpressions.Generator/System.Text.RegularExpressions.Generator.RegexGenerator/RegexGenerator.g.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name="CreateInstance" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="60" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="60" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="System.Text.RegularExpressions.Generated.&lt;RegexGenerator_g&gt;F09FD599B39E62025B211D34D691E777C722E20BC3144B21F1A882FC19213A26D__CorrelationIdPattern_0/RunnerFactory/Runner" filename="obj/Release/net10.0/System.Text.RegularExpressions.Generator/System.Text.RegularExpressions.Generator.RegexGenerator/RegexGenerator.g.cs" line-rate="0.7272" branch-rate="0.55" complexity="20">
+          <methods>
+            <method name="Scan" signature="(System.ReadOnlySpan`1&lt;System.Char&gt;)" line-rate="0.6666" branch-rate="0.75" complexity="4">
+              <lines>
+                <line number="70" hits="1" branch="True" condition-coverage="75% (3/4)">
+                  <conditions>
+                    <condition number="7" type="jump" coverage="100%" />
+                    <condition number="16" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="72" hits="0" branch="False" />
+                <line number="74" hits="1" branch="False" />
+              </lines>
+            </method>
+            <method name="TryFindNextPossibleStartingPosition" signature="(System.ReadOnlySpan`1&lt;System.Char&gt;)" line-rate="0.6666" branch-rate="0.5" complexity="4">
+              <lines>
+                <line number="81" hits="1" branch="False" />
+                <line number="84" hits="1" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="18" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="87" hits="1" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="21" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="89" hits="1" branch="False" />
+                <line number="94" hits="0" branch="False" />
+                <line number="95" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="TryMatchAtCurrentPosition" signature="(System.ReadOnlySpan`1&lt;System.Char&gt;)" line-rate="0.7692" branch-rate="0.5" complexity="12">
+              <lines>
+                <line number="103" hits="1" branch="False" />
+                <line number="104" hits="1" branch="False" />
+                <line number="105" hits="1" branch="False" />
+                <line number="108" hits="1" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="19" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="110" hits="0" branch="False" />
+                <line number="115" hits="1" branch="True" condition-coverage="50% (2/4)">
+                  <conditions>
+                    <condition number="32" type="jump" coverage="50%" />
+                    <condition number="54" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="117" hits="0" branch="False" />
+                <line number="122" hits="1" branch="True" condition-coverage="50% (3/6)">
+                  <conditions>
+                    <condition number="67" type="jump" coverage="50%" />
+                    <condition number="78" type="jump" coverage="50%" />
+                    <condition number="92" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="124" hits="0" branch="False" />
+                <line number="128" hits="1" branch="False" />
+                <line number="129" hits="1" branch="False" />
+                <line number="130" hits="1" branch="False" />
+                <line number="131" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="70" hits="1" branch="True" condition-coverage="75% (3/4)">
+              <conditions>
+                <condition number="7" type="jump" coverage="100%" />
+                <condition number="16" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="72" hits="0" branch="False" />
+            <line number="74" hits="1" branch="False" />
+            <line number="81" hits="1" branch="False" />
+            <line number="84" hits="1" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="18" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="87" hits="1" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="21" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="89" hits="1" branch="False" />
+            <line number="94" hits="0" branch="False" />
+            <line number="95" hits="0" branch="False" />
+            <line number="103" hits="1" branch="False" />
+            <line number="104" hits="1" branch="False" />
+            <line number="105" hits="1" branch="False" />
+            <line number="108" hits="1" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="19" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="110" hits="0" branch="False" />
+            <line number="115" hits="1" branch="True" condition-coverage="50% (2/4)">
+              <conditions>
+                <condition number="32" type="jump" coverage="50%" />
+                <condition number="54" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="117" hits="0" branch="False" />
+            <line number="122" hits="1" branch="True" condition-coverage="50% (3/6)">
+              <conditions>
+                <condition number="67" type="jump" coverage="50%" />
+                <condition number="78" type="jump" coverage="50%" />
+                <condition number="92" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="124" hits="0" branch="False" />
+            <line number="128" hits="1" branch="False" />
+            <line number="129" hits="1" branch="False" />
+            <line number="130" hits="1" branch="False" />
+            <line number="131" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="System.Text.RegularExpressions.Generated.&lt;RegexGenerator_g&gt;F09FD599B39E62025B211D34D691E777C722E20BC3144B21F1A882FC19213A26D__Utilities" filename="obj/Release/net10.0/System.Text.RegularExpressions.Generator/System.Text.RegularExpressions.Generator.RegexGenerator/RegexGenerator.g.cs" line-rate="1" branch-rate="0.5" complexity="2">
+          <methods>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="0.5" complexity="2">
+              <lines>
+                <line number="143" hits="1" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="17" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="146" hits="1" branch="False" />
+                <line number="149" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="143" hits="1" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="17" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="146" hits="1" branch="False" />
+            <line number="149" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.CorrelationIdMiddleware" filename="obj/Release/net10.0/System.Text.RegularExpressions.Generator/System.Text.RegularExpressions.Generator.RegexGenerator/RegexGenerator.g.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name="CorrelationIdPattern" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="22" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="22" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.ApiProblemDetails" filename="Middleware/ApiProblemDetails.cs" line-rate="1" branch-rate="1" complexity="6">
+          <methods>
+            <method name="get_Type" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="5" hits="18" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Title" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="6" hits="18" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Status" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="7" hits="12" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Code" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="8" hits="18" branch="False" />
+              </lines>
+            </method>
+            <method name="get_CorrelationId" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="9" hits="18" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Errors" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="10" hits="6" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="5" hits="18" branch="False" />
+            <line number="6" hits="18" branch="False" />
+            <line number="7" hits="12" branch="False" />
+            <line number="8" hits="18" branch="False" />
+            <line number="9" hits="18" branch="False" />
+            <line number="10" hits="6" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.BearerTokenAuthenticationMiddleware" filename="Middleware/BearerTokenAuthenticationMiddleware.cs" line-rate="1" branch-rate="1" complexity="2">
+          <methods>
+            <method name=".ctor" signature="(Microsoft.AspNetCore.Http.RequestDelegate,Microsoft.Extensions.Options.IOptions`1&lt;LTIDemo.Grading.Api.Middleware.ServiceAuthenticationOptions&gt;)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="8" hits="1" branch="False" />
+                <line number="9" hits="1" branch="False" />
+                <line number="10" hits="1" branch="False" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="12" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="8" hits="1" branch="False" />
+            <line number="9" hits="1" branch="False" />
+            <line number="10" hits="1" branch="False" />
+            <line number="12" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.BearerTokenAuthenticationMiddleware/&lt;InvokeAsync&gt;d__4" filename="Middleware/BearerTokenAuthenticationMiddleware.cs" line-rate="0.9354" branch-rate="0.9166" complexity="12">
+          <methods>
+            <method name="MoveNext" signature="()" line-rate="0.9354" branch-rate="0.9166" complexity="12">
+              <lines>
+                <line number="16" hits="9" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="71" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="18" hits="2" branch="False" />
+                <line number="19" hits="2" branch="False" />
+                <line number="22" hits="7" branch="False" />
+                <line number="23" hits="7" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="201" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="25" hits="0" branch="False" />
+                <line number="26" hits="0" branch="False" />
+                <line number="29" hits="7" branch="False" />
+                <line number="30" hits="7" branch="False" />
+                <line number="31" hits="7" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="366" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="32" hits="7" branch="False" />
+                <line number="33" hits="7" branch="False" />
+                <line number="34" hits="7" branch="False" />
+                <line number="35" hits="7" branch="False" />
+                <line number="36" hits="7" branch="True" condition-coverage="100% (4/4)">
+                  <conditions>
+                    <condition number="430" type="jump" coverage="100%" />
+                    <condition number="435" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="37" hits="7" branch="False" />
+                <line number="38" hits="7" branch="False" />
+                <line number="40" hits="7" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="463" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="42" hits="5" branch="False" />
+                <line number="43" hits="5" branch="False" />
+                <line number="46" hits="2" branch="False" />
+                <line number="47" hits="2" branch="False" />
+                <line number="48" hits="2" branch="False" />
+                <line number="49" hits="2" branch="False" />
+                <line number="50" hits="2" branch="False" />
+                <line number="51" hits="2" branch="False" />
+                <line number="52" hits="2" branch="False" />
+                <line number="53" hits="2" branch="False" />
+                <line number="54" hits="2" branch="False" />
+                <line number="55" hits="2" branch="False" />
+                <line number="56" hits="9" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="16" hits="9" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="71" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="18" hits="2" branch="False" />
+            <line number="19" hits="2" branch="False" />
+            <line number="22" hits="7" branch="False" />
+            <line number="23" hits="7" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="201" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="25" hits="0" branch="False" />
+            <line number="26" hits="0" branch="False" />
+            <line number="29" hits="7" branch="False" />
+            <line number="30" hits="7" branch="False" />
+            <line number="31" hits="7" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="366" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="32" hits="7" branch="False" />
+            <line number="33" hits="7" branch="False" />
+            <line number="34" hits="7" branch="False" />
+            <line number="35" hits="7" branch="False" />
+            <line number="36" hits="7" branch="True" condition-coverage="100% (4/4)">
+              <conditions>
+                <condition number="430" type="jump" coverage="100%" />
+                <condition number="435" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="37" hits="7" branch="False" />
+            <line number="38" hits="7" branch="False" />
+            <line number="40" hits="7" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="463" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="42" hits="5" branch="False" />
+            <line number="43" hits="5" branch="False" />
+            <line number="46" hits="2" branch="False" />
+            <line number="47" hits="2" branch="False" />
+            <line number="48" hits="2" branch="False" />
+            <line number="49" hits="2" branch="False" />
+            <line number="50" hits="2" branch="False" />
+            <line number="51" hits="2" branch="False" />
+            <line number="52" hits="2" branch="False" />
+            <line number="53" hits="2" branch="False" />
+            <line number="54" hits="2" branch="False" />
+            <line number="55" hits="2" branch="False" />
+            <line number="56" hits="9" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.ServiceAuthenticationOptions" filename="Middleware/BearerTokenAuthenticationMiddleware.cs" line-rate="1" branch-rate="1" complexity="2">
+          <methods>
+            <method name="get_RequireAuthentication" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="61" hits="9" branch="False" />
+              </lines>
+            </method>
+            <method name="get_BearerToken" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="62" hits="9" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="61" hits="9" branch="False" />
+            <line number="62" hits="9" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.CorrelationIdMiddleware" filename="Middleware/CorrelationIdMiddleware.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name=".ctor" signature="(Microsoft.AspNetCore.Http.RequestDelegate)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="5" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="5" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.CorrelationIdMiddleware/&lt;InvokeAsync&gt;d__3" filename="Middleware/CorrelationIdMiddleware.cs" line-rate="1" branch-rate="1" complexity="4">
+          <methods>
+            <method name="MoveNext" signature="()" line-rate="1" branch-rate="1" complexity="4">
+              <lines>
+                <line number="11" hits="10" branch="False" />
+                <line number="12" hits="10" branch="True" condition-coverage="100% (4/4)">
+                  <conditions>
+                    <condition number="58" type="jump" coverage="100%" />
+                    <condition number="71" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="13" hits="10" branch="False" />
+                <line number="14" hits="10" branch="False" />
+                <line number="16" hits="10" branch="False" />
+                <line number="17" hits="10" branch="False" />
+                <line number="18" hits="10" branch="False" />
+                <line number="19" hits="10" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="11" hits="10" branch="False" />
+            <line number="12" hits="10" branch="True" condition-coverage="100% (4/4)">
+              <conditions>
+                <condition number="58" type="jump" coverage="100%" />
+                <condition number="71" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="13" hits="10" branch="False" />
+            <line number="14" hits="10" branch="False" />
+            <line number="16" hits="10" branch="False" />
+            <line number="17" hits="10" branch="False" />
+            <line number="18" hits="10" branch="False" />
+            <line number="19" hits="10" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.ProblemDetailsMiddleware" filename="Middleware/ProblemDetailsMiddleware.cs" line-rate="1" branch-rate="1" complexity="2">
+          <methods>
+            <method name=".ctor" signature="(Microsoft.AspNetCore.Http.RequestDelegate,Microsoft.Extensions.Logging.ILogger`1&lt;LTIDemo.Grading.Api.Middleware.ProblemDetailsMiddleware&gt;)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="6" hits="1" branch="False" />
+                <line number="7" hits="1" branch="False" />
+                <line number="8" hits="1" branch="False" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="10" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="6" hits="1" branch="False" />
+            <line number="7" hits="1" branch="False" />
+            <line number="8" hits="1" branch="False" />
+            <line number="10" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.ProblemDetailsMiddleware/&lt;InvokeAsync&gt;d__4" filename="Middleware/ProblemDetailsMiddleware.cs" line-rate="0.409" branch-rate="0.7" complexity="10">
+          <methods>
+            <method name="MoveNext" signature="()" line-rate="0.409" branch-rate="0.7" complexity="10">
+              <lines>
+                <line number="16" hits="10" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="110" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="18" hits="1" branch="False" />
+                <line number="19" hits="1" branch="False" />
+                <line number="22" hits="9" branch="False" />
+                <line number="23" hits="9" branch="True" condition-coverage="83.33% (5/6)">
+                  <conditions>
+                    <condition number="352" type="jump" coverage="100%" />
+                    <condition number="381" type="jump" coverage="100%" />
+                    <condition number="402" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="24" hits="9" branch="False" />
+                <line number="25" hits="9" branch="False" />
+                <line number="27" hits="0" branch="True" condition-coverage="0% (0/2)">
+                  <conditions>
+                    <condition number="428" type="jump" coverage="0%" />
+                  </conditions>
+                </line>
+                <line number="28" hits="0" branch="False" />
+                <line number="29" hits="0" branch="False" />
+                <line number="30" hits="0" branch="False" />
+                <line number="32" hits="9" branch="False" />
+                <line number="33" hits="0" branch="False" />
+                <line number="35" hits="0" branch="False" />
+                <line number="36" hits="0" branch="False" />
+                <line number="37" hits="0" branch="False" />
+                <line number="39" hits="0" branch="False" />
+                <line number="40" hits="0" branch="False" />
+                <line number="41" hits="0" branch="False" />
+                <line number="42" hits="0" branch="False" />
+                <line number="43" hits="0" branch="False" />
+                <line number="45" hits="10" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="16" hits="10" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="110" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="18" hits="1" branch="False" />
+            <line number="19" hits="1" branch="False" />
+            <line number="22" hits="9" branch="False" />
+            <line number="23" hits="9" branch="True" condition-coverage="83.33% (5/6)">
+              <conditions>
+                <condition number="352" type="jump" coverage="100%" />
+                <condition number="381" type="jump" coverage="100%" />
+                <condition number="402" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="24" hits="9" branch="False" />
+            <line number="25" hits="9" branch="False" />
+            <line number="27" hits="0" branch="True" condition-coverage="0% (0/2)">
+              <conditions>
+                <condition number="428" type="jump" coverage="0%" />
+              </conditions>
+            </line>
+            <line number="28" hits="0" branch="False" />
+            <line number="29" hits="0" branch="False" />
+            <line number="30" hits="0" branch="False" />
+            <line number="32" hits="9" branch="False" />
+            <line number="33" hits="0" branch="False" />
+            <line number="35" hits="0" branch="False" />
+            <line number="36" hits="0" branch="False" />
+            <line number="37" hits="0" branch="False" />
+            <line number="39" hits="0" branch="False" />
+            <line number="40" hits="0" branch="False" />
+            <line number="41" hits="0" branch="False" />
+            <line number="42" hits="0" branch="False" />
+            <line number="43" hits="0" branch="False" />
+            <line number="45" hits="10" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.ProblemDetailsMiddleware/&lt;WriteProblem&gt;d__5" filename="Middleware/ProblemDetailsMiddleware.cs" line-rate="0.9375" branch-rate="0.5" complexity="4">
+          <methods>
+            <method name="MoveNext" signature="()" line-rate="0.9375" branch-rate="0.5" complexity="4">
+              <lines>
+                <line number="49" hits="1" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="29" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="51" hits="0" branch="False" />
+                <line number="54" hits="1" branch="False" />
+                <line number="55" hits="1" branch="False" />
+                <line number="56" hits="1" branch="False" />
+                <line number="57" hits="1" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="150" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="58" hits="1" branch="False" />
+                <line number="59" hits="1" branch="False" />
+                <line number="60" hits="1" branch="False" />
+                <line number="61" hits="1" branch="False" />
+                <line number="62" hits="1" branch="False" />
+                <line number="63" hits="1" branch="False" />
+                <line number="64" hits="1" branch="False" />
+                <line number="65" hits="1" branch="False" />
+                <line number="66" hits="1" branch="False" />
+                <line number="67" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="49" hits="1" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="29" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="51" hits="0" branch="False" />
+            <line number="54" hits="1" branch="False" />
+            <line number="55" hits="1" branch="False" />
+            <line number="56" hits="1" branch="False" />
+            <line number="57" hits="1" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="150" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="58" hits="1" branch="False" />
+            <line number="59" hits="1" branch="False" />
+            <line number="60" hits="1" branch="False" />
+            <line number="61" hits="1" branch="False" />
+            <line number="62" hits="1" branch="False" />
+            <line number="63" hits="1" branch="False" />
+            <line number="64" hits="1" branch="False" />
+            <line number="65" hits="1" branch="False" />
+            <line number="66" hits="1" branch="False" />
+            <line number="67" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.SecureXmlGradeRequestInputFormatter" filename="Middleware/SecureXmlGradeRequestInputFormatter.cs" line-rate="1" branch-rate="0.75" complexity="5">
+          <methods>
+            <method name="CanRead" signature="(Microsoft.AspNetCore.Mvc.Formatters.InputFormatterContext)" line-rate="1" branch-rate="0.75" complexity="4">
+              <lines>
+                <line number="15" hits="5" branch="False" />
+                <line number="17" hits="5" branch="True" condition-coverage="75% (3/4)">
+                  <conditions>
+                    <condition number="18" type="jump" coverage="50%" />
+                    <condition number="32" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="18" hits="5" branch="False" />
+                <line number="19" hits="5" branch="False" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="11" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="15" hits="5" branch="False" />
+            <line number="17" hits="5" branch="True" condition-coverage="75% (3/4)">
+              <conditions>
+                <condition number="18" type="jump" coverage="50%" />
+                <condition number="32" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="18" hits="5" branch="False" />
+            <line number="19" hits="5" branch="False" />
+            <line number="11" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Middleware.SecureXmlGradeRequestInputFormatter/&lt;ReadAsync&gt;d__2" filename="Middleware/SecureXmlGradeRequestInputFormatter.cs" line-rate="0.8665999999999999" branch-rate="0.8332999999999999" complexity="6">
+          <methods>
+            <method name="MoveNext" signature="()" line-rate="0.8665999999999999" branch-rate="0.8332999999999999" complexity="6">
+              <lines>
+                <line number="26" hits="3" branch="False" />
+                <line number="27" hits="3" branch="False" />
+                <line number="28" hits="3" branch="False" />
+                <line number="29" hits="3" branch="False" />
+                <line number="31" hits="6" branch="False" />
+                <line number="32" hits="6" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="251" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="37" hits="3" branch="False" />
+                <line number="38" hits="3" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="282" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="40" hits="0" branch="False" />
+                <line number="41" hits="0" branch="False" />
+                <line number="42" hits="0" branch="False" />
+                <line number="45" hits="3" branch="False" />
+                <line number="48" hits="3" branch="False" />
+                <line number="49" hits="3" branch="False" />
+                <line number="50" hits="3" branch="False" />
+                <line number="51" hits="3" branch="False" />
+                <line number="52" hits="3" branch="False" />
+                <line number="53" hits="3" branch="False" />
+                <line number="54" hits="3" branch="False" />
+                <line number="55" hits="3" branch="False" />
+                <line number="56" hits="3" branch="False" />
+                <line number="57" hits="3" branch="False" />
+                <line number="59" hits="1" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="690" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="60" hits="0" branch="False" />
+                <line number="61" hits="2" branch="False" />
+                <line number="63" hits="2" branch="False" />
+                <line number="64" hits="2" branch="False" />
+                <line number="65" hits="2" branch="False" />
+                <line number="67" hits="2" branch="False" />
+                <line number="69" hits="3" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="26" hits="3" branch="False" />
+            <line number="27" hits="3" branch="False" />
+            <line number="28" hits="3" branch="False" />
+            <line number="29" hits="3" branch="False" />
+            <line number="31" hits="6" branch="False" />
+            <line number="32" hits="6" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="251" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="37" hits="3" branch="False" />
+            <line number="38" hits="3" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="282" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="40" hits="0" branch="False" />
+            <line number="41" hits="0" branch="False" />
+            <line number="42" hits="0" branch="False" />
+            <line number="45" hits="3" branch="False" />
+            <line number="48" hits="3" branch="False" />
+            <line number="49" hits="3" branch="False" />
+            <line number="50" hits="3" branch="False" />
+            <line number="51" hits="3" branch="False" />
+            <line number="52" hits="3" branch="False" />
+            <line number="53" hits="3" branch="False" />
+            <line number="54" hits="3" branch="False" />
+            <line number="55" hits="3" branch="False" />
+            <line number="56" hits="3" branch="False" />
+            <line number="57" hits="3" branch="False" />
+            <line number="59" hits="1" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="690" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="60" hits="0" branch="False" />
+            <line number="61" hits="2" branch="False" />
+            <line number="63" hits="2" branch="False" />
+            <line number="64" hits="2" branch="False" />
+            <line number="65" hits="2" branch="False" />
+            <line number="67" hits="2" branch="False" />
+            <line number="69" hits="3" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Controllers.GradesController" filename="Controllers/GradesController.cs" line-rate="0.40619999999999995" branch-rate="0.5" complexity="6">
+          <methods>
+            <method name="Grade" signature="(LTIDemo.Grading.Api.Contracts.GradeRequest)" line-rate="0.1818" branch-rate="0.5" complexity="2">
+              <lines>
+                <line number="31" hits="2" branch="False" />
+                <line number="32" hits="2" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="19" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="34" hits="0" branch="False" />
+                <line number="35" hits="0" branch="False" />
+                <line number="36" hits="0" branch="False" />
+                <line number="37" hits="0" branch="False" />
+                <line number="38" hits="0" branch="False" />
+                <line number="39" hits="0" branch="False" />
+                <line number="40" hits="0" branch="False" />
+                <line number="41" hits="0" branch="False" />
+                <line number="44" hits="2" branch="False" />
+                <line number="46" hits="0" branch="False" />
+                <line number="48" hits="0" branch="False" />
+                <line number="49" hits="0" branch="False" />
+                <line number="50" hits="0" branch="False" />
+                <line number="51" hits="0" branch="False" />
+                <line number="52" hits="0" branch="False" />
+                <line number="53" hits="0" branch="False" />
+                <line number="54" hits="0" branch="False" />
+                <line number="55" hits="0" branch="False" />
+                <line number="56" hits="0" branch="False" />
+                <line number="58" hits="2" branch="False" />
+              </lines>
+            </method>
+            <method name="FitsResponseLimit" signature="(LTIDemo.Grading.Api.Contracts.GradeResponse)" line-rate="0.8571" branch-rate="0.5" complexity="2">
+              <lines>
+                <line number="62" hits="2" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="18" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="63" hits="2" branch="False" />
+                <line number="65" hits="0" branch="False" />
+                <line number="68" hits="2" branch="False" />
+                <line number="69" hits="2" branch="False" />
+                <line number="71" hits="2" branch="False" />
+                <line number="72" hits="2" branch="False" />
+              </lines>
+            </method>
+            <method name=".ctor" signature="(LTIDemo.Grading.Api.Application.IGradingEngine)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="14" hits="5" branch="False" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="16" hits="1" branch="False" />
+                <line number="17" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="31" hits="2" branch="False" />
+            <line number="32" hits="2" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="19" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="34" hits="0" branch="False" />
+            <line number="35" hits="0" branch="False" />
+            <line number="36" hits="0" branch="False" />
+            <line number="37" hits="0" branch="False" />
+            <line number="38" hits="0" branch="False" />
+            <line number="39" hits="0" branch="False" />
+            <line number="40" hits="0" branch="False" />
+            <line number="41" hits="0" branch="False" />
+            <line number="44" hits="2" branch="False" />
+            <line number="46" hits="0" branch="False" />
+            <line number="48" hits="0" branch="False" />
+            <line number="49" hits="0" branch="False" />
+            <line number="50" hits="0" branch="False" />
+            <line number="51" hits="0" branch="False" />
+            <line number="52" hits="0" branch="False" />
+            <line number="53" hits="0" branch="False" />
+            <line number="54" hits="0" branch="False" />
+            <line number="55" hits="0" branch="False" />
+            <line number="56" hits="0" branch="False" />
+            <line number="58" hits="2" branch="False" />
+            <line number="62" hits="2" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="18" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="63" hits="2" branch="False" />
+            <line number="65" hits="0" branch="False" />
+            <line number="68" hits="2" branch="False" />
+            <line number="69" hits="2" branch="False" />
+            <line number="71" hits="2" branch="False" />
+            <line number="72" hits="2" branch="False" />
+            <line number="14" hits="5" branch="False" />
+            <line number="16" hits="1" branch="False" />
+            <line number="17" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Contracts.GradeRequest" filename="Contracts/GradeRequest.cs" line-rate="1" branch-rate="1" complexity="3">
+          <methods>
+            <method name="get_GradingRequestId" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="9" hits="38" branch="False" />
+              </lines>
+            </method>
+            <method name="get_AlgorithmVersion" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="12" hits="32" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Questions" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="16" hits="55" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="9" hits="38" branch="False" />
+            <line number="12" hits="32" branch="False" />
+            <line number="16" hits="55" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Contracts.GradeQuestionRequest" filename="Contracts/GradeRequest.cs" line-rate="1" branch-rate="1" complexity="5">
+          <methods>
+            <method name="get_QuestionId" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="22" hits="149" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Type" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="25" hits="263" branch="False" />
+              </lines>
+            </method>
+            <method name="get_MaxPoints" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="28" hits="251" branch="False" />
+              </lines>
+            </method>
+            <method name="get_CorrectOptionId" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="31" hits="130" branch="False" />
+              </lines>
+            </method>
+            <method name="get_SelectedOptionId" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="34" hits="136" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="22" hits="149" branch="False" />
+            <line number="25" hits="263" branch="False" />
+            <line number="28" hits="251" branch="False" />
+            <line number="31" hits="130" branch="False" />
+            <line number="34" hits="136" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Contracts.GradeResponse" filename="Contracts/GradeResponse.cs" line-rate="1" branch-rate="1" complexity="6">
+          <methods>
+            <method name="get_GradingRequestId" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="10" hits="20" branch="False" />
+              </lines>
+            </method>
+            <method name="get_AlgorithmVersion" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="13" hits="18" branch="False" />
+              </lines>
+            </method>
+            <method name="get_RequiresManualReview" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="16" hits="16" branch="False" />
+              </lines>
+            </method>
+            <method name="get_EarnedPoints" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="19" hits="22" branch="False" />
+              </lines>
+            </method>
+            <method name="get_AvailablePoints" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="22" hits="22" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Outcomes" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="26" hits="26" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="10" hits="20" branch="False" />
+            <line number="13" hits="18" branch="False" />
+            <line number="16" hits="16" branch="False" />
+            <line number="19" hits="22" branch="False" />
+            <line number="22" hits="22" branch="False" />
+            <line number="26" hits="26" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Contracts.GradeOutcomeResponse" filename="Contracts/GradeResponse.cs" line-rate="1" branch-rate="1" complexity="6">
+          <methods>
+            <method name="get_QuestionId" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="32" hits="25" branch="False" />
+              </lines>
+            </method>
+            <method name="get_QuestionType" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="35" hits="38" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Status" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="38" hits="39" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Score" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="41" hits="28" branch="False" />
+              </lines>
+            </method>
+            <method name="get_MaxScore" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="44" hits="38" branch="False" />
+              </lines>
+            </method>
+            <method name="get_IsCorrect" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="47" hits="29" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="32" hits="25" branch="False" />
+            <line number="35" hits="38" branch="False" />
+            <line number="38" hits="39" branch="False" />
+            <line number="41" hits="28" branch="False" />
+            <line number="44" hits="38" branch="False" />
+            <line number="47" hits="29" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Application.GradeRequestValidator" filename="Application/GradeRequestValidator.cs" line-rate="0.8157" branch-rate="0.7" complexity="51">
+          <methods>
+            <method name="Validate" signature="(LTIDemo.Grading.Api.Contracts.GradeRequest)" line-rate="0.7306999999999999" branch-rate="0.7272" complexity="44">
+              <lines>
+                <line number="18" hits="6" branch="False" />
+                <line number="19" hits="6" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="7" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="21" hits="0" branch="False" />
+                <line number="24" hits="6" branch="True" condition-coverage="50% (2/4)">
+                  <conditions>
+                    <condition number="31" type="jump" coverage="50%" />
+                    <condition number="49" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="26" hits="0" branch="False" />
+                <line number="29" hits="6" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="79" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="31" hits="0" branch="False" />
+                <line number="34" hits="6" branch="True" condition-coverage="100% (8/8)">
+                  <conditions>
+                    <condition number="105" type="jump" coverage="100%" />
+                    <condition number="123" type="jump" coverage="100%" />
+                    <condition number="129" type="jump" coverage="100%" />
+                    <condition number="143" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="36" hits="1" branch="False" />
+                <line number="37" hits="1" branch="False" />
+                <line number="40" hits="5" branch="False" />
+                <line number="41" hits="32" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="713" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="43" hits="11" branch="True" condition-coverage="100% (6/6)">
+                  <conditions>
+                    <condition number="238" type="jump" coverage="100%" />
+                    <condition number="249" type="jump" coverage="100%" />
+                    <condition number="264" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="45" hits="1" branch="False" />
+                <line number="46" hits="1" branch="False" />
+                <line number="49" hits="10" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="296" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="51" hits="0" branch="False" />
+                <line number="54" hits="10" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="376" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="56" hits="7" branch="True" condition-coverage="60% (6/10)">
+                  <conditions>
+                    <condition number="397" type="jump" coverage="50%" />
+                    <condition number="412" type="jump" coverage="50%" />
+                    <condition number="424" type="jump" coverage="50%" />
+                    <condition number="442" type="jump" coverage="100%" />
+                    <condition number="456" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="57" hits="7" branch="False" />
+                <line number="59" hits="0" branch="False" />
+                <line number="62" hits="3" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="544" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="64" hits="3" branch="True" condition-coverage="50% (2/4)">
+                  <conditions>
+                    <condition number="562" type="jump" coverage="50%" />
+                    <condition number="580" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="66" hits="0" branch="False" />
+                <line number="71" hits="0" branch="False" />
+                <line number="75" hits="5" branch="False" />
+              </lines>
+            </method>
+            <method name="TryParsePoints" signature="(System.String,System.Decimal&amp;)" line-rate="1" branch-rate="0.5" complexity="6">
+              <lines>
+                <line number="80" hits="19" branch="False" />
+                <line number="81" hits="19" branch="True" condition-coverage="50% (3/6)">
+                  <conditions>
+                    <condition number="8" type="jump" coverage="50%" />
+                    <condition number="21" type="jump" coverage="50%" />
+                    <condition number="37" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="82" hits="19" branch="False" />
+                <line number="83" hits="19" branch="False" />
+                <line number="84" hits="19" branch="False" />
+                <line number="85" hits="19" branch="False" />
+                <line number="86" hits="19" branch="False" />
+                <line number="87" hits="19" branch="False" />
+                <line number="88" hits="19" branch="False" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="12" hits="1" branch="False" />
+                <line number="13" hits="1" branch="False" />
+                <line number="14" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="18" hits="6" branch="False" />
+            <line number="19" hits="6" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="7" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="21" hits="0" branch="False" />
+            <line number="24" hits="6" branch="True" condition-coverage="50% (2/4)">
+              <conditions>
+                <condition number="31" type="jump" coverage="50%" />
+                <condition number="49" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="26" hits="0" branch="False" />
+            <line number="29" hits="6" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="79" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="31" hits="0" branch="False" />
+            <line number="34" hits="6" branch="True" condition-coverage="100% (8/8)">
+              <conditions>
+                <condition number="105" type="jump" coverage="100%" />
+                <condition number="123" type="jump" coverage="100%" />
+                <condition number="129" type="jump" coverage="100%" />
+                <condition number="143" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="36" hits="1" branch="False" />
+            <line number="37" hits="1" branch="False" />
+            <line number="40" hits="5" branch="False" />
+            <line number="41" hits="32" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="713" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="43" hits="11" branch="True" condition-coverage="100% (6/6)">
+              <conditions>
+                <condition number="238" type="jump" coverage="100%" />
+                <condition number="249" type="jump" coverage="100%" />
+                <condition number="264" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="45" hits="1" branch="False" />
+            <line number="46" hits="1" branch="False" />
+            <line number="49" hits="10" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="296" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="51" hits="0" branch="False" />
+            <line number="54" hits="10" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="376" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="56" hits="7" branch="True" condition-coverage="60% (6/10)">
+              <conditions>
+                <condition number="397" type="jump" coverage="50%" />
+                <condition number="412" type="jump" coverage="50%" />
+                <condition number="424" type="jump" coverage="50%" />
+                <condition number="442" type="jump" coverage="100%" />
+                <condition number="456" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="57" hits="7" branch="False" />
+            <line number="59" hits="0" branch="False" />
+            <line number="62" hits="3" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="544" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="64" hits="3" branch="True" condition-coverage="50% (2/4)">
+              <conditions>
+                <condition number="562" type="jump" coverage="50%" />
+                <condition number="580" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="66" hits="0" branch="False" />
+            <line number="71" hits="0" branch="False" />
+            <line number="75" hits="5" branch="False" />
+            <line number="80" hits="19" branch="False" />
+            <line number="81" hits="19" branch="True" condition-coverage="50% (3/6)">
+              <conditions>
+                <condition number="8" type="jump" coverage="50%" />
+                <condition number="21" type="jump" coverage="50%" />
+                <condition number="37" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="82" hits="19" branch="False" />
+            <line number="83" hits="19" branch="False" />
+            <line number="84" hits="19" branch="False" />
+            <line number="85" hits="19" branch="False" />
+            <line number="86" hits="19" branch="False" />
+            <line number="87" hits="19" branch="False" />
+            <line number="88" hits="19" branch="False" />
+            <line number="12" hits="1" branch="False" />
+            <line number="13" hits="1" branch="False" />
+            <line number="14" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Application.MultipleChoiceGradingEngine" filename="Application/MultipleChoiceGradingEngine.cs" line-rate="1" branch-rate="1" complexity="12">
+          <methods>
+            <method name="Grade" signature="(LTIDemo.Grading.Api.Contracts.GradeRequest)" line-rate="1" branch-rate="1" complexity="10">
+              <lines>
+                <line number="10" hits="6" branch="False" />
+                <line number="11" hits="6" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="20" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="13" hits="2" branch="False" />
+                <line number="16" hits="4" branch="False" />
+                <line number="17" hits="4" branch="False" />
+                <line number="18" hits="4" branch="False" />
+                <line number="19" hits="4" branch="False" />
+                <line number="21" hits="26" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="420" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="23" hits="9" branch="False" />
+                <line number="24" hits="9" branch="False" />
+                <line number="26" hits="9" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="133" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="28" hits="3" branch="False" />
+                <line number="29" hits="3" branch="False" />
+                <line number="30" hits="3" branch="False" />
+                <line number="31" hits="3" branch="False" />
+                <line number="32" hits="3" branch="False" />
+                <line number="33" hits="3" branch="False" />
+                <line number="34" hits="3" branch="False" />
+                <line number="35" hits="3" branch="False" />
+                <line number="36" hits="3" branch="False" />
+                <line number="37" hits="3" branch="False" />
+                <line number="38" hits="3" branch="False" />
+                <line number="41" hits="6" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="243" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="42" hits="6" branch="False" />
+                <line number="43" hits="6" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="303" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="44" hits="6" branch="False" />
+                <line number="45" hits="6" branch="False" />
+                <line number="46" hits="6" branch="False" />
+                <line number="47" hits="6" branch="False" />
+                <line number="48" hits="6" branch="False" />
+                <line number="49" hits="6" branch="False" />
+                <line number="50" hits="6" branch="False" />
+                <line number="51" hits="6" branch="False" />
+                <line number="52" hits="6" branch="False" />
+                <line number="53" hits="6" branch="False" />
+                <line number="56" hits="4" branch="False" />
+                <line number="57" hits="4" branch="False" />
+                <line number="58" hits="4" branch="False" />
+                <line number="59" hits="4" branch="False" />
+                <line number="60" hits="4" branch="False" />
+                <line number="61" hits="4" branch="False" />
+                <line number="62" hits="4" branch="False" />
+                <line number="63" hits="4" branch="False" />
+                <line number="64" hits="4" branch="False" />
+              </lines>
+            </method>
+            <method name="Format" signature="(System.Decimal)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="68" hits="23" branch="False" />
+              </lines>
+            </method>
+            <method name=".ctor" signature="(LTIDemo.Grading.Api.Application.GradeRequestValidator)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="6" hits="4" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="10" hits="6" branch="False" />
+            <line number="11" hits="6" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="20" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="13" hits="2" branch="False" />
+            <line number="16" hits="4" branch="False" />
+            <line number="17" hits="4" branch="False" />
+            <line number="18" hits="4" branch="False" />
+            <line number="19" hits="4" branch="False" />
+            <line number="21" hits="26" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="420" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="23" hits="9" branch="False" />
+            <line number="24" hits="9" branch="False" />
+            <line number="26" hits="9" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="133" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="28" hits="3" branch="False" />
+            <line number="29" hits="3" branch="False" />
+            <line number="30" hits="3" branch="False" />
+            <line number="31" hits="3" branch="False" />
+            <line number="32" hits="3" branch="False" />
+            <line number="33" hits="3" branch="False" />
+            <line number="34" hits="3" branch="False" />
+            <line number="35" hits="3" branch="False" />
+            <line number="36" hits="3" branch="False" />
+            <line number="37" hits="3" branch="False" />
+            <line number="38" hits="3" branch="False" />
+            <line number="41" hits="6" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="243" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="42" hits="6" branch="False" />
+            <line number="43" hits="6" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="303" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="44" hits="6" branch="False" />
+            <line number="45" hits="6" branch="False" />
+            <line number="46" hits="6" branch="False" />
+            <line number="47" hits="6" branch="False" />
+            <line number="48" hits="6" branch="False" />
+            <line number="49" hits="6" branch="False" />
+            <line number="50" hits="6" branch="False" />
+            <line number="51" hits="6" branch="False" />
+            <line number="52" hits="6" branch="False" />
+            <line number="53" hits="6" branch="False" />
+            <line number="56" hits="4" branch="False" />
+            <line number="57" hits="4" branch="False" />
+            <line number="58" hits="4" branch="False" />
+            <line number="59" hits="4" branch="False" />
+            <line number="60" hits="4" branch="False" />
+            <line number="61" hits="4" branch="False" />
+            <line number="62" hits="4" branch="False" />
+            <line number="63" hits="4" branch="False" />
+            <line number="64" hits="4" branch="False" />
+            <line number="68" hits="23" branch="False" />
+            <line number="6" hits="4" branch="False" />
+          </lines>
+        </class>
+        <class name="LTIDemo.Grading.Api.Application.InvalidGradeRequestException" filename="Application/MultipleChoiceGradingEngine.cs" line-rate="1" branch-rate="1" complexity="2">
+          <methods>
+            <method name="get_Errors" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="73" hits="2" branch="False" />
+              </lines>
+            </method>
+            <method name=".ctor" signature="(System.Collections.Generic.IReadOnlyList`1&lt;System.String&gt;)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="71" hits="2" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="73" hits="2" branch="False" />
+            <line number="71" hits="2" branch="False" />
+          </lines>
+        </class>
+      </classes>
+    </package>
+  </packages>
+</coverage>

@@ -1,0 +1,64 @@
+name: Integration validation
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integration-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compose-integration:
+    name: Isolated Compose integration suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      COMPOSE_PROJECT_NAME: ltidemo-ci-${{ github.run_id }}
+      GRADING_TEST_MYSQL_PASSWORD: ci-grading-password
+      GRADING_TEST_MYSQL_ROOT_PASSWORD: ci-grading-root-password
+      GRADING_TEST_SERVICE_BEARER_TOKEN: ci-grading-token
+      REPORTING_TEST_MYSQL_PASSWORD: ci-reporting-password
+      REPORTING_TEST_MYSQL_ROOT_PASSWORD: ci-reporting-root-password
+      REPORTING_TEST_MSSQL_SA_PASSWORD: "CiReporting-Password1!"
+      REPORTING_TEST_ADMIN_PASSWORD: ci-reporting-admin
+      REPORTING_TEST_WRITER_PASSWORD: ci-reporting-writer
+      REPORTING_TEST_READER_PASSWORD: ci-reporting-reader
+      REPORTING_TEST_GRADING_TOKEN: ci-reporting-token
+      REPORTING_TEST_REDIS_PASSWORD: ci-reporting-redis
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Run isolated grading suite
+        run: |
+          docker compose -f compose.grading-tests.yaml up --build --abort-on-container-exit --exit-code-from php
+      - name: Run isolated reporting suite
+        if: ${{ always() }}
+        run: |
+          docker compose -f compose.reporting-tests.yaml up --build --abort-on-container-exit --exit-code-from test-runner
+      - name: Capture Compose diagnostics
+        if: ${{ failure() }}
+        run: |
+          docker compose -f compose.grading-tests.yaml logs --no-color > grading-compose.log || true
+          docker compose -f compose.reporting-tests.yaml logs --no-color > reporting-compose.log || true
+      - name: Upload diagnostics
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: integration-diagnostics
+          path: |
+            grading-compose.log
+            reporting-compose.log
+          retention-days: 7
+      - name: Cleanup isolated environments
+        if: ${{ always() }}
+        run: |
+          docker compose -f compose.grading-tests.yaml down --volumes --remove-orphans
+          docker compose -f compose.reporting-tests.yaml down --volumes --remove-orphans

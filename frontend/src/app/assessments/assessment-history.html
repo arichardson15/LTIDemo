@@ -1,0 +1,107 @@
+<main class="admin-page">
+  <header class="page-header">
+    <div>
+      <a class="back-link" routerLink="/administrator/assessments">← Assessment library</a>
+      <p class="eyebrow">VERSION HISTORY</p>
+      <h1>{{ assessment()?.latest_published_version?.title ?? assessment()?.active_draft_version?.title ?? 'Assessment' }}</h1>
+      <p class="page-description">
+        {{ assessment()?.slug }}
+        @if (assessment()) {
+          <span class="status" [attr.data-status]="assessment()?.status">{{ assessment()?.status }}</span>
+        }
+      </p>
+    </div>
+    <div class="page-actions">
+      @if (assessment()?.active_draft_version; as draft) {
+        <button type="button" class="primary-button" [disabled]="busy()" (click)="openVersion(draft)">
+          Continue draft
+        </button>
+      } @else if (assessment()?.status === 'published') {
+        <button type="button" class="primary-button" [disabled]="busy()" (click)="createDraft()">
+          Create draft from latest published
+        </button>
+      }
+      @if (assessment() && assessment()?.status !== 'archived') {
+        <button type="button" class="secondary-button danger" [disabled]="busy()" (click)="beginArchive()">
+          Archive assessment
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (notice()) {
+    <div class="notice success" role="status">{{ notice() }}</div>
+  }
+
+  @if (error()) {
+    <div class="notice error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="text-button" (click)="load()">Reload</button>
+    </div>
+  }
+
+  <section class="history-card" aria-labelledby="history-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="history-title">Assessment versions</h2>
+        <p>Published versions are immutable. Changes start in a new draft.</p>
+      </div>
+    </div>
+
+    @if (loading()) {
+      <p class="state-message" role="status">Loading version history…</p>
+    } @else if (versions().length === 0) {
+      <p class="state-message">No versions are available.</p>
+    } @else {
+      <div class="version-list">
+        @for (version of versions(); track version.id) {
+          <article class="version-row">
+            <div class="version-number">v{{ version.version_number }}</div>
+            <div class="version-details">
+              <h3>{{ version.title }}</h3>
+              <p>
+                {{ version.language_code }} · {{ version.questions_count ?? 0 }} questions
+                @if (version.published_at) {
+                  · Published {{ version.published_at | date: 'mediumDate' }}
+                }
+              </p>
+            </div>
+            <span class="status" [attr.data-status]="version.status">{{ version.status }}</span>
+            <button type="button" class="row-link" (click)="openVersion(version)">View</button>
+          </article>
+        }
+      </div>
+      @if (hasMoreVersions()) {
+        <div class="load-more">
+          <button type="button" class="secondary-button" [disabled]="busy()" (click)="loadMoreVersions()">
+            Load older versions
+          </button>
+        </div>
+      }
+    }
+  </section>
+
+  @if (confirmationOpen()) {
+    <div class="dialog-backdrop">
+      <section
+        class="confirm-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="archive-title"
+        aria-describedby="archive-description"
+      >
+        <h2 id="archive-title">Archive this assessment?</h2>
+        <p id="archive-description">
+          Archiving is terminal in this workflow. Published history and submissions remain intact;
+          any active draft will be discarded.
+        </p>
+        <div class="dialog-actions">
+          <button type="button" class="secondary-button" (click)="cancelArchive()">Keep assessment</button>
+          <button type="button" class="danger-button" [disabled]="busy()" (click)="confirmArchive()">
+            Archive assessment
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+</main>

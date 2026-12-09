@@ -1,0 +1,51 @@
+name: Production container validation
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build production images
+        run: |
+          docker build --tag ltidemo-php:ci --file docker/php/Dockerfile.production .
+          docker build --tag ltidemo-angular:ci --file docker/angular/Dockerfile.production .
+          docker build --tag ltidemo-grading:ci --file grading-service/Dockerfile.production grading-service
+      - name: Verify image users and sizes
+        run: |
+          docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -E '^ltidemo-(php|angular|grading):ci '
+          test "$(docker image inspect ltidemo-php:ci --format '{{.Config.User}}')" = "33:33"
+          test "$(docker image inspect ltidemo-grading:ci --format '{{.Config.User}}')" != "0"
+      - name: Generate SBOMs when supported
+        run: |
+          docker sbom ltidemo-php:ci > sbom-php.txt
+          docker sbom ltidemo-angular:ci > sbom-angular.txt
+          docker sbom ltidemo-grading:ci > sbom-grading.txt
+      - name: Scan production images
+        run: |
+          for image in ltidemo-php:ci ltidemo-angular:ci ltidemo-grading:ci; do
+            docker run --rm \
+              -v /var/run/docker.sock:/var/run/docker.sock \
+              aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+              image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed=false --exit-code 1 "$image"
+          done
+      - name: Upload image reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: docker-reports
+          path: sbom-*.txt
+          retention-days: 7

@@ -1,0 +1,20 @@
+{
+  "gradingRequestId": "fixture-submission-version-operation",
+  "algorithmVersion": "multiple-choice-v1",
+  "questions": [
+    {
+      "questionId": 2101,
+      "type": "multiple_choice",
+      "maxPoints": "1.25",
+      "correctOptionId": 7,
+      "selectedOptionId": 7
+    },
+    {
+      "questionId": 2102,
+      "type": "free_text",
+      "maxPoints": "1.75",
+      "correctOptionId": null,
+      "selectedOptionId": null
+    }
+  ]
+}
