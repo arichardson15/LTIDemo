@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 COPY src/LTIDemo.Grading.Api/LTIDemo.Grading.Api.csproj src/LTIDemo.Grading.Api/
