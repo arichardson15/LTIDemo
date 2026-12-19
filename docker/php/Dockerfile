@@ -1,4 +1,4 @@
-FROM php:8.4-fpm-bookworm
+FROM php:8.6-fpm-bookworm
 
 WORKDIR /var/www/html
 
